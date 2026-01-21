@@ -3,29 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Professional Website</title>
+    <title>CarePlus Hospital | โรงพยาบาลเพื่อคุณ</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
 
     <nav class="navbar">
         <div class="container">
-            <div class="logo">MYBRAND</div>
+            <div class="logo"><i class="fas fa-hospital-user"></i> CARE<span>PLUS</span></div>
             <ul class="nav-links">
-                <li><a href="#">หน้าแรก</a></li>
-                <li><a href="#">บริการ</a></li>
-                <li><a href="#">ติดต่อ</a></li>
+                <li><a href="#"><i class="fas fa-home"></i> หน้าแรก</a></li>
+                <li><a href="#"><i class="fas fa-user-md"></i> หาหมอ</a></li>
+                <li><a href="#"><i class="fas fa-phone"></i> ติดต่อ</a></li>
             </ul>
-            <button id="theme-toggle">เปลี่ยนโหมด</button>
+            <button id="theme-toggle" class="btn-toggle">โหมดถนอมสายตา</button>
         </div>
     </nav>
 
     <header class="hero">
-        <h1>สร้างเว็บไซต์ที่<span>สวยงาม</span></h1>
-        <p>แยกไฟล์เพื่อให้โค้ดของคุณอ่านง่ายและจัดการได้ดีขึ้น</p>
-        <button class="btn-main" onclick="showAlert()">คลิกทดสอบ JS</button>
+        <div class="hero-content">
+            <h1>เราดูแลคุณด้วย<span>ความใส่ใจ</span>และเทคโนโลยีที่ทันสมัย</h1>
+            <p>สัมผัสประสบการณ์การรักษาที่ยอดเยี่ยม พร้อมทีมแพทย์ผู้เชี่ยวชาญตลอด 24 ชั่วโมง เพื่อสุขภาพที่ดีกว่าของคุณและคนที่คุณรัก</p>
+            <div class="hero-btns">
+                <button class="btn-main" onclick="showAlert()"><i class="fas fa-calendar-check"></i> นัดหมายแพทย์ออนไลน์</button>
+                <button class="btn-sub"><i class="fas fa-ambulance"></i> ฉุกเฉินโทร 1669</button>
+            </div>
+        </div>
     </header>
+
+    <section class="features">
+        <div class="container">
+            <div class="feature-card">
+                <i class="fas fa-stethoscope"></i>
+                <h3>ตรวจสุขภาพ</h3>
+                <p>โปรแกรมตรวจสุขภาพประจำปีที่ครอบคลุมทุกช่วงวัย</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-pills"></i>
+                <h3>เภสัชกรรม</h3>
+                <p>จัดส่งยาถึงบ้านและให้คำปรึกษาโดยเภสัชกร</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-heartbeat"></i>
+                <h3>ศูนย์หัวใจ</h3>
+                <p>ดูแลหัวใจคุณด้วยเครื่องมือและทีมแพทย์เฉพาะทาง</p>
+            </div>
+        </div>
+    </section>
 
     <script src="script.js"></script>
 </body>
