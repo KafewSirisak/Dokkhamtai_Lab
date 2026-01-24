@@ -2,11 +2,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const btnSelectAll = document.getElementById("btnSelectAll");
   const btnClearAll = document.getElementById("btnClearAll");
-  const btnClearSelected = document.getElementById("btnClearSelected");
+  // const btnClearSelected = document.getElementById("btnClearSelected");
 
   btnSelectAll.addEventListener("click", selectAll);
   btnClearAll.addEventListener("click", clearAll);
-  btnClearSelected.addEventListener("click", clearSelected);
+  // btnClearSelected.addEventListener("click", clearSelected);
 
 });
 
@@ -27,12 +27,12 @@ function clearAll() {
 }
 
 /* ===== ยกเลิกเฉพาะที่ติ๊กอยู่ ===== */
-function clearSelected() {
-  const checkboxes = document.querySelectorAll(".checkbox-list input[type='checkbox']");
-  checkboxes.forEach(cb => {
-    if (cb.checked) cb.checked = false;
-  });
-}
+// function clearSelected() {
+//   const checkboxes = document.querySelectorAll(".checkbox-list input[type='checkbox']");
+//   checkboxes.forEach(cb => {
+//     if (cb.checked) cb.checked = false;
+//   });
+// }
 
 /* ===== ปุ่มปิด Modal ===== */
 function closeLabModal() {

@@ -27,3 +27,11 @@ document.querySelectorAll(".unlock-btn").forEach(btn => {
     btn.textContent = input.disabled ? "Unlock" : "Lock";
   });
 });
+
+document.querySelectorAll("input[name='labAction1'], input[name='labAction2']")
+  .forEach(radio => {
+    radio.addEventListener("change", () => {
+      console.log("เลือก action:", radio.value);
+    });
+  });
+
