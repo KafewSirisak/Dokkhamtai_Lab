@@ -1,108 +1,156 @@
-/* --- Login Styles โดยรุ่นพี่สุดสวย --- */
+/* ============================================================
+   1. หมวดการตั้งค่าเริ่มต้น (Root & Global Styles)
+   ============================================================ */
+:root {
+  --primary: #0056b3; /* สีน้ำเงินหลักของโรงพยาบาล */
+  --glass-bg: rgba(255, 255, 255, 0.75); /* สีขาวโปร่งแสงสำหรับทำกระจกฝ้า */
+  --glass-border: rgba(255, 255, 255, 0.3); /* ขอบกระจกจางๆ */
+  --dark-blue: #1e293b; /* สีน้ำเงินเข้มสำหรับตัวอักษร */
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* คำนวณขนาดรวม Padding และ Border */
 }
 
+/* ============================================================
+   2. หมวดโครงสร้างพื้นหลัง (Background & Layout)
+   ============================================================ */
 body.login-page {
-    font-family: 'Kanit', sans-serif;
-    background: linear-gradient(135deg, var(--gray-bg) 0%, var(--secondary) 100%);
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  font-family: "Kanit", sans-serif;
+  /* พื้นหลังแบบ Gradient ที่ขยับได้ */
+  background: linear-gradient(-45deg, #e0f2fe, #f0f9ff, #bae6fd, #e0f2fe);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite; /* เรียกใช้ Animation พื้นหลัง */
+  height: 100vh;
+  display: flex;
+  justify-content: center; /* จัดกลางแนวนอน */
+  align-items: center; /* จัดกลางแนวตั้ง */
+  overflow: hidden;
 }
 
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ============================================================
+   3. หมวดกล่องล็อกอิน (Login Box - Glassmorphism)
+   ============================================================ */
 .login-box {
-    background: var(--white);
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0, 86, 179, 0.15);
-    width: 100%;
-    max-width: 420px;
-    text-align: center;
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px); /* เอฟเฟกต์กระจกฝ้า */
+  -webkit-backdrop-filter: blur(15px);
+  padding: 50px 40px;
+  border-radius: 30px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 40px rgba(0, 86, 179, 0.1); /* เงาฟุ้งๆ ใต้กล่อง */
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  transition: all 0.4s ease; /* อนิเมชั่นเวลาขยับกล่อง */
 }
 
+.login-box:hover {
+  transform: translateY(-10px); /* กล่องลอยขึ้นเมื่อเมาส์วาง */
+  box-shadow: 0 30px 60px rgba(0, 86, 179, 0.2);
+}
+
+/* ============================================================
+   4. หมวดองค์ประกอบภาพลักษณ์ (Logo & Input)
+   ============================================================ */
 .hospital-logo i {
-    color: var(--primary);
-    margin-bottom: 15px;
+  color: var(--primary);
+  margin-bottom: 15px;
+  filter: drop-shadow(0 2px 5px rgba(0, 86, 179, 0.2));
 }
 
 .hospital-logo h2 {
-    color: var(--dark-blue);
-    font-size: 1.5rem;
-    margin-bottom: 5px;
-    font-weight: 600;
+  color: var(--dark-blue);
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+  font-weight: 600;
 }
 
 .hospital-logo p {
-    color: #64748b;
-    font-size: 0.9rem;
-    margin-bottom: 30px;
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-bottom: 30px;
 }
 
-/* ส่วนของฟอร์ม */
 .input-group {
-    text-align: left;
-    margin-bottom: 20px;
+  text-align: left;
+  margin-bottom: 20px;
 }
 
 .input-group label {
-    display: block;
-    font-size: 0.9rem;
-    color: var(--dark-blue);
-    margin-bottom: 8px;
-    font-weight: 400;
+  display: block;
+  font-size: 0.9rem;
+  color: var(--dark-blue);
+  margin-bottom: 8px;
 }
 
 .input-group input {
-    width: 100%;
-    padding: 12px 15px;
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    font-family: 'Kanit', sans-serif;
-    outline: none;
-    transition: all 0.3s ease;
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-family: "Kanit", sans-serif;
+  outline: none;
+  transition: all 0.3s ease;
 }
 
 .input-group input:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 4px rgba(0, 86, 179, 0.1);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(0, 86, 179, 0.1); /* วงเรืองแสงรอบช่องเมื่อกด */
 }
 
-/* ปุ่ม Login */
+/* ============================================================
+   5. หมวดปุ่มกดและส่วนท้าย (Action Buttons & Footer)
+   ============================================================ */
 .btn-login {
-    width: 100%;
-    background: var(--primary);
-    color: white;
-    padding: 14px;
-    border: none;
-    border-radius: 12px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-    margin-top: 25px;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    var(--primary),
+    #007bff
+  ); /* ปุ่มไล่สี */
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
+  margin-top: 25px;
 }
 
 .btn-login:hover {
-    background: #004494;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
+  filter: brightness(1.1); /* สว่างขึ้นเมื่อเมาส์ชี้ */
+  letter-spacing: 1px; /* ขยายตัวหนังสือเล็กน้อย */
 }
 
 .login-footer {
-    margin-top: 25px;
-    font-size: 0.85rem;
-    color: #94a3b8;
+  margin-top: 25px;
+  font-size: 0.85rem;
+  color: #94a3b8;
 }
 
 .login-footer a {
-    color: var(--primary);
-    text-decoration: none;
+  color: var(--primary);
+  text-decoration: none;
 }
 
 .login-footer a:hover {
-    text-decoration: underline;
+  text-decoration: underline; /* ขีดเส้นใต้เมื่อเอาเมาส์วาง */
 }
