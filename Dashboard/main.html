@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+    
     <aside class="sidebar">
         <a href="main.html" style="text-decoration: none; color: inherit;">
             <div class="side-logo">🏥 DOKKAMTAI</div>
@@ -27,19 +28,22 @@
     <main class="content">
         <header class="top-bar">
             <div class="search-section">
-                <span>HN:</span>
-                <input type="text" placeholder="ค้นหาหมายเลข HN...">
+                <span><i class="fas fa-id-card"></i> HN:</span>
+                <input type="text" placeholder="ระบุหมายเลข HN...">
                 <button class="btn-search"><i class="fas fa-search"></i> ค้นหา</button>
             </div>
             <div class="action-btns">
-                <button class="btn-postpone">เลื่อนนัด</button>
+                <button class="btn-postpone" onclick="showPostponeModal('นายพงศกร นอนในคาบ')">
+                    <i class="fas fa-calendar-alt"></i> เลื่อนนัดผู้ป่วย
+                </button>
             </div>
         </header>
-
+        
         <section class="table-container">
             <div class="table-header">
                 <h3><i class="fas fa-list"></i> รายการคนไข้รอตรวจ</h3>
             </div>
+
             <table>
                 <thead>
                     <tr>
@@ -52,6 +56,7 @@
                         <th>สถานะ</th> 
                     </tr>
                 </thead>
+
                 <tbody>
                     <tr>
                         <td>1</td>
@@ -66,7 +71,6 @@
                         <td>21</td>
                         <td><span class="status-badge processing">กำลังตรวจ</span></td>
                     </tr>
-
                     <tr>
                         <td>2</td>
                         <td>31/12/68 23:59</td>
@@ -76,7 +80,6 @@
                         <td>20</td>
                         <td><span class="status-badge waiting">รอตรวจ</span></td>
                     </tr>
-                    
                     <tr>
                         <td>3</td>
                         <td>24/01/69 09:00</td>
@@ -90,5 +93,43 @@
             </table>
         </section>
     </main>
+
+    <div id="postponeModal" class="modal-overlay" style="display: none;">
+        <div class="modal">
+            <div class="modal-header" style="background: #e11d48;">
+                <h2><i class="fas fa-calendar-minus"></i> เลื่อนนัดผู้ป่วย</h2>
+                <button class="close-btn" onclick="closePostpone()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>ชื่อผู้ป่วย</label>
+                    <input type="text" id="patientNameDisplay" readonly style="background: #f8fafc; color: #64748b;">
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>วันนัดเดิม</label>
+                    <input type="text" value="30/12/2568" readonly style="background: #f8fafc; color: #64748b;">
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>เลือกวันนัดใหม่ <span style="color: #e11d48;">*</span></label>
+                    <input type="date" id="newAppointmentDate">
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>หมายเหตุ</label>
+                    <textarea id="postponeReason" placeholder="ระบุเหตุผลการเลื่อนนัด..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel-postpone" onclick="closePostpone()">
+                    <i class="fas fa-times"></i> ยกเลิก
+                </button>
+                <button class="btn-confirm-postpone" onclick="confirmPostpone()">
+                    <i class="fas fa-check"></i> ยืนยันการเลื่อนนัด
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
 </body>
 </html>

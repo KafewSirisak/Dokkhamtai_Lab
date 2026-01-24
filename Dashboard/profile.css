@@ -4,6 +4,7 @@
   border-radius: 15px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   margin-top: 20px;
+  position: relative;
 }
 
 .profile-header {
@@ -54,6 +55,29 @@ body {
   background: #64748b;
 }
 
+.btn-floating-close {
+    position: absolute;
+    top: 15px;    /* ปรับระยะห่างจากขอบบนของการ์ด */
+    right: 15px;  /* ปรับระยะห่างจากขอบขวาของการ์ด */
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-floating-close:hover {
+    background: #ef4444;
+    color: white;
+    transform: rotate(90deg); /* เพิ่มลูกเล่นหมุนตอนชี้จ้ะ */
+}
+
 .fa-user-circle {
   color: var(--primary);
 }
@@ -64,3 +88,33 @@ h3 {
   border-left: 5px solid var(--primary);
   padding-left: 10px;
 }
+
+/* --- ตกแต่งปุ่มปิดหน้าต่างโดยรุ่นพี่สาว --- */
+.btn-close-profile {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.btn-close-profile:hover {
+    background: #e11d48; /* เปลี่ยนเป็นสีแดงตอนเอาเมาส์วาง */
+    color: white;
+    border-color: #be123c;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(225, 29, 72, 0.2);
+}
+
+.btn-close-profile i {
+    font-size: 1.1rem;
+}
+

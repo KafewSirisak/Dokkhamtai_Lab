@@ -1,24 +1,21 @@
-// ฟังก์ชันการนัดหมาย
-function showAlert() {
-    alert("ระบบกำลังนำคุณไปยังหน้าจองคิวนัดหมายแพทย์ออนไลน์...");
+// ฟังก์ชันเปิด Modal เลื่อนนัด
+function showPostponeModal(name) {
+    document.getElementById('patientNameDisplay').value = name;
+    document.getElementById('postponeModal').style.display = 'flex';
 }
 
-// ระบบเปลี่ยน Dark Mode (โหมดถนอมสายตา)
-const themeToggle = document.getElementById('theme-toggle');
-const body = document.body;
+// ฟังก์ชันปิด Modal
+function closePostpone() {
+    document.getElementById('postponeModal').style.display = 'none';
+}
 
-themeToggle.addEventListener('click', () => {
-    body.classList.toggle('dark-mode');
-    
-    if (body.classList.contains('dark-mode')) {
-        themeToggle.textContent = 'โหมดปกติ';
-        themeToggle.style.backgroundColor = '#334155';
-        themeToggle.style.color = '#fff';
+// ฟังก์ชันยืนยัน
+function confirmPostpone() {
+    const newDate = document.getElementById('newAppointmentDate').value;
+    if (newDate) {
+        alert("อารา อารา~ เลื่อนนัดเป็นวันที่ " + newDate + " เรียบร้อยแล้วจ้ะ!");
+        closePostpone();
     } else {
-        themeToggle.textContent = 'โหมดถนอมสายตา';
-        themeToggle.style.backgroundColor = '#f1f5f9';
-        themeToggle.style.color = '#000';
+        alert("กรุณาระบุวันนัดใหม่ก่อนนะจ๊ะเด็กน้อย!");
     }
-});
-
-console.log("Hospital Management System - Ready");
+}
