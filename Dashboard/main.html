@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ระบบจัดการข้อมูล Lab | DOKKAMTAI</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="side-logo">🏥 DOKKAMTAI</div>
+        <nav class="side-menu">
+            <a href="#" class="active"><i class="fas fa-file-medical"></i> ใบ Lab</a>
+            <a href="#"><i class="fas fa-vial"></i> รับ Lab</a>
+            <a href="#"><i class="fas fa-clipboard-list"></i> รายงาน Lab</a>
+            <a href="#"><i class="fas fa-tools"></i> เครื่องมือ</a>
+        </nav>
+        <div class="user-info">
+            <p><i class="fas fa-user-circle"></i> นพ. ศิริศักดิ์ (Staff)</p>
+            <a href="../Login/login.html">ออกจากระบบ</a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <header class="top-bar">
+            <div class="search-section">
+                <span>HN:</span>
+                <input type="text" placeholder="ค้นหาหมายเลข HN...">
+                <button class="btn-search"><i class="fas fa-search"></i> ค้นหา</button>
+            </div>
+            <div class="action-btns">
+                <button class="btn-postpone">เลื่อนนัด</button>
+            </div>
+        </header>
+
+        <section class="table-container">
+            <div class="table-header">
+                <h3><i class="fas fa-list"></i> รายการคนไข้รอตรวจ</h3>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ลำดับ</th>
+                        <th>วัน เวลา</th>
+                        <th>ชื่อ-นามสกุล</th>
+                        <th>HN</th>
+                        <th>LIS No.</th>
+                        <th>อายุ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>30/12/68 17:55</td>
+                        <td>
+                            <a href="patient_profile.html" target="_blank" id="pongsakorn">
+                                นายพงศกร นอนในคาบ
+                            </a>
+                        </td>
+                        <td>000055555</td>
+                        <td>002123455</td>
+                        <td>21</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>31/12/68 23:59</td>
+                        <td>นางสาวสโรชา ช้างทอง</td>
+                        <td>002354869</td>
+                        <td>002153584</td>
+                        <td>20</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
