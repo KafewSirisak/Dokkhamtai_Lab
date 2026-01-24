@@ -1,0 +1,249 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #eef4f9;
+  color: #1f2d3d;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(90deg, #3b82f6, #0ea5e9);
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.header-right {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.close-btn {
+  background: #ef4444;
+  border: none;
+  color: #fff;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+}
+
+/* Cards */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+
+/* Patient Info */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 20px;
+  font-size: 14px;
+}
+
+/* Lab Section */
+.lab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.lab-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.lab-controls label {
+  margin-left: 12px;
+  font-size: 13px;
+}
+
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lab-table th,
+.lab-table td {
+  padding: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.lab-table th {
+  background: #f1f5f9;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.result-input {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.unlock-btn {
+  background: #e2e8f0;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.unlock-btn:hover {
+  background: #cbd5e1;
+}
+
+/* Notes */
+.notes-grid {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1.5fr;
+  gap: 16px;
+}
+
+.notes-grid label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.notes-grid textarea,
+.notes-grid input {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  padding: 8px;
+}
+
+.approval > div {
+  margin-bottom: 12px;
+}
+
+/* Footer */
+.footer {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left-controls button,
+.right-controls button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.left-controls button {
+  background: #f1f5f9;
+}
+
+.right-controls .lock-btn {
+  background: #e5e7eb;
+}
+
+.right-controls .confirm-btn {
+  background: #22c55e;
+  color: #fff;
+}
+
+.right-controls .save-btn {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.right-controls button:hover,
+.left-controls button:hover {
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+  .lab-action-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Bottom Lab Actions */
+.bottom-actions {
+  margin-top: 16px;
+}
+
+.lab-action-row {
+  display: grid;
+  grid-template-columns: 1.2fr 3fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.lab-action-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lab-action-left label {
+  font-weight: 600;
+  font-size: 14px;
+  min-width: 80px;
+}
+
+.small-input {
+  width: 160px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.lab-action-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.lab-action-right label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+

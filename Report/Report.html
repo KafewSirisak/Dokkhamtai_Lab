@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lab Report - Dokkamthai Hospital</title>
+  <link rel="stylesheet" href="Report.css" />
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">DOKKAMTHAI HOSPITAL</div>
+      <div class="header-right">
+        <button class="close-btn">✕</button>
+      </div>
+    </header>
+
+    <!-- Patient Info -->
+    <section class="card patient-info">
+      <div class="info-grid">
+        <div><strong>HN:</strong> 00005555</div>
+        <div><strong>ผู้รับการตรวจ:</strong> น.ส. สิริวรรณ อำพร</div>
+        <div><strong>แพทย์ผู้สั่ง:</strong> น.พ. พงศ์ศิริ วงศ์พัง</div>
+        <div><strong>วันที่:</strong> 31/12/68 11:35</div>
+        <div><strong>ห้อง Lab:</strong> OPD-01-LAB-รวม</div>
+        <div><strong>เตือนผล Lab:</strong> กลับมาที่ห้อง OPD-01-LAB-รวม</div>
+      </div>
+    </section>
+
+    <!-- Lab Table -->
+    <section class="card lab-section">
+      <div class="lab-header">
+        <h2>รายงานและผลตรวจทางห้องปฏิบัติการ</h2>
+        <div class="lab-controls">
+          <label><input type="checkbox" id="hideNoResult" /> ซ่อนรายการไม่ได้แสดงผล</label>
+          <label><input type="checkbox" id="showConfirmed" /> แสดงผลที่ยืนยันแล้ว</label>
+        </div>
+      </div>
+
+      <table class="lab-table">
+        <thead>
+          <tr>
+            <th>รายการ</th>
+            <th>ค่าที่รายงาน</th>
+            <th>หน่วย</th>
+            <th>ค่าอ้างอิงปกติ</th>
+            <th>ยืนยันผล</th>
+            <th>สถานะ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>WBC</td>
+            <td><input type="number" class="result-input" /></td>
+            <td>cumm</td>
+            <td>5,000 - 10,000</td>
+            <td><input type="checkbox" class="confirm-checkbox" /></td>
+            <td><button class="unlock-btn">Unlock</button></td>
+          </tr>
+          <tr>
+            <td>Hemoglobin</td>
+            <td><input type="number" class="result-input" /></td>
+            <td>g/dl</td>
+            <td>11 - 16</td>
+            <td><input type="checkbox" class="confirm-checkbox" /></td>
+            <td><button class="unlock-btn">Unlock</button></td>
+          </tr>
+          <tr>
+            <td>Hct</td>
+            <td><input type="number" class="result-input" /></td>
+            <td>%</td>
+            <td>ชาย 40-54 , หญิง 36-48</td>
+            <td><input type="checkbox" class="confirm-checkbox" /></td>
+            <td><button class="unlock-btn">Unlock</button></td>
+          </tr>
+          <tr>
+            <td>Neutrophil</td>
+            <td><input type="number" class="result-input" /></td>
+            <td>%</td>
+            <td>40 - 70</td>
+            <td><input type="checkbox" class="confirm-checkbox" /></td>
+            <td><button class="unlock-btn">Unlock</button></td>
+          </tr>
+          <tr>
+            <td>Lymphocyte</td>
+            <td><input type="number" class="result-input" /></td>
+            <td>%</td>
+            <td>20 - 45</td>
+            <td><input type="checkbox" class="confirm-checkbox" /></td>
+            <td><button class="unlock-btn">Unlock</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Notes -->
+    <section class="card notes-section">
+      <div class="notes-grid">
+        <div>
+          <label>Doctor Note</label>
+          <textarea rows="5"></textarea>
+        </div>
+        <div>
+          <label>LAB Note</label>
+          <textarea rows="5"></textarea>
+        </div>
+        <div class="approval">
+          <div>
+            <label>Reported By</label>
+            <input type="text" />
+          </div>
+          <div>
+            <label>Approved By</label>
+            <input type="text" />
+          </div>
+          <div>
+            <label>สถานะ</label>
+            <input type="text" disabled value="Unlocked" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Lab Actions -->
+    <section class="card bottom-actions">
+
+    <div class="lab-action-row">
+        <div class="lab-action-left">
+        <label>รับใบ Lab</label>
+        <input type="text" class="small-input" />
+        </div>
+
+        <div class="lab-action-right">
+        <label>
+            <input type="radio" name="labAction1" value="confirm" />
+            ยืนยันผล Lab
+        </label>
+        <label>
+            <input type="radio" name="labAction1" value="send" />
+            ส่งต่อแผนกอื่น
+        </label>
+        <label>
+            <input type="radio" name="labAction1" value="printAuto" />
+            พิมพ์ Auto lock
+        </label>
+        </div>
+    </div>
+
+    <div class="lab-action-row">
+        <div class="lab-action-left">
+        <label>รายงาน Lab</label>
+        <input type="text" class="small-input" />
+        </div>
+
+        <div class="lab-action-right">
+        <label>
+            <input type="radio" name="labAction2" value="print" />
+            พิมพ์ใบรายงานผล Lab
+        </label>
+        <label>
+            <input type="radio" name="labAction2" value="autoLock" />
+            Auto lock
+        </label>
+        </div>
+    </div>
+
+    </section>
+
+
+    <!-- Footer Controls -->
+    <footer class="footer">
+      <div class="left-controls">
+        <button id="selectAllBtn">เลือกทั้งหมด</button>
+        <button id="unselectAllBtn">ยกเลิกทั้งหมด</button>
+      </div>
+      <div class="right-controls">
+        <button class="lock-btn">🔒 Locked</button>
+        <button class="confirm-btn" id="confirmAllBtn">Confirm All</button>
+        <button class="save-btn">💾 Save</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="Report.js"></script>
+</body>
+</html>
