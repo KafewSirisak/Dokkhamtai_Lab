@@ -22,15 +22,15 @@ body.login-page {
   /* พื้นหลังแบบ Gradient ที่ขยับได้ */
   background: linear-gradient(-45deg, #e0f2fe, #f0f9ff, #bae6fd, #e0f2fe);
   background-size: 400% 400%;
-  animation: gradientBG 15s ease infinite; /* เรียกใช้ Animation พื้นหลัง */
-  height: 100vh;
+  /* animation: gradientBG 15s ease infinite; /* เรียกใช้ Animation พื้นหลัง */
+  height: 100vh; 
   display: flex;
   justify-content: center; /* จัดกลางแนวนอน */
   align-items: center; /* จัดกลางแนวตั้ง */
   overflow: hidden;
 }
 
-@keyframes gradientBG {
+/* @keyframes gradientBG {
   0% {
     background-position: 0% 50%;
   }
@@ -40,7 +40,7 @@ body.login-page {
   100% {
     background-position: 0% 50%;
   }
-}
+} */
 
 /* ============================================================
    3. หมวดกล่องล็อกอิน (Login Box - Glassmorphism)
