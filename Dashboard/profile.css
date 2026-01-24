@@ -1,0 +1,66 @@
+.profile-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 2px solid var(--secondary);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.info-item {
+  padding: 10px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.info-item label {
+  color: var(--gray);
+  font-size: 0.85rem;
+  display: block;
+}
+
+.info-item span {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+body {
+  display: block;
+  background: #f0f4f8;
+}
+
+.container {
+  max-width: 800px;
+  margin: 50px auto;
+}
+
+/* main */
+.btn-sub {
+  margin-bottom: 20px;
+  background: #64748b;
+}
+
+.fa-user-circle {
+  color: var(--primary);
+}
+
+h3 {
+  margin-top: 30px;
+  color: var(--primary);
+  border-left: 5px solid var(--primary);
+  padding-left: 10px;
+}
