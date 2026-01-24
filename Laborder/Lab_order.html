@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lab Order</title>
+  <link rel="stylesheet" href="Lab_order.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="Lab_order.js"></script>
+</head>
+<body>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="labModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>ใบสั่ง Lab</h2>
+        <button class="close-btn" onclick="closeLabModal()">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>เลขที่ใบสั่ง</label>
+            <input type="text" value="00005555" />
+          </div>
+          <div class="form-group">
+            <label>เลือกห้อง Lab</label>
+            <input type="text" />
+          </div>
+          <div class="form-group">
+            <label>แพทย์ผู้สั่ง</label>
+            <input type="text" />
+          </div>
+          <div class="form-group">
+            <label>ความเร่งด่วน</label>
+            <input type="text" />
+          </div>
+        </div>
+
+        <div class="section-grid">
+          <div class="section">
+            <h3>Chemistry</h3>
+            <div class="checkbox-list">
+              <label><input type="checkbox"> FBS</label>
+              <label><input type="checkbox"> BS</label>
+              <label><input type="checkbox"> BUN</label>
+              <label><input type="checkbox"> DTX</label>
+              <label><input type="checkbox"> Creatinine + eGFR</label>
+              <label><input type="checkbox"> Uric Acid</label>
+              <label><input type="checkbox"> HbA1C</label>
+              <label><input type="checkbox"> Lipid Profile</label>
+              <label><input type="checkbox"> Cholesterol</label>
+              <label><input type="checkbox"> Triglyceride</label>
+              <label><input type="checkbox"> HDL</label>
+              <label><input type="checkbox"> LDL</label>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Hematology</h3>
+            <div class="checkbox-list">
+              <label><input type="checkbox"> CBC</label>
+              <label><input type="checkbox"> Hct</label>
+              <label><input type="checkbox"> ESR</label>
+              <label><input type="checkbox"> DCIP</label>
+              <label><input type="checkbox"> OF</label>
+              <label><input type="checkbox"> G-6-PD</label>
+              <label><input type="checkbox"> Microfilaria</label>
+              <label><input type="checkbox"> Malaria film (MP)</label>
+              <label><input type="checkbox"> Reticulocyte count</label>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Immunology</h3>
+            <div class="checkbox-list">
+              <label><input type="checkbox"> Scrub Typhus</label>
+              <label><input type="checkbox"> Sputum C/S</label>
+              <label><input type="checkbox"> Urine C/S</label>
+              <label><input type="checkbox"> Pus C/S</label>
+              <label><input type="checkbox"> CSF C/S</label>
+              <label><input type="checkbox"> Stool C/S</label>
+              <label><input type="checkbox"> Pleural C/S</label>
+              <label><input type="checkbox"> Synovial C/S</label>
+              <label><input type="checkbox"> Ascitic C/S</label>
+              <label><input type="checkbox"> Hemo Automate</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="footer-left">
+            <button id="btnSelectAll" class="btn-success">เลือกทั้งหมด</button>
+            <button id="btnClearSelected" class="btn-warning">ยกเลิกรายการ</button>
+            <button id="btnClearAll" class="btn-danger">ยกเลิกทั้งหมด</button>
+        </div>
+
+        <div class="print-group">
+            <label><input type="radio" name="printType" checked> พิมพ์ใบสั่ง</label>
+            <label><input type="radio" name="printType"> พิมพ์ใบสั่ง Lab 2</label>
+            <button class="btn-primary">พิมพ์</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
