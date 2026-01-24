@@ -1,45 +1,56 @@
+/* --- Login Styles โดยรุ่นพี่สุดสวย --- */
 :root {
     --primary: #0056b3;
     --secondary: #b4d9f3;
-    --accent: #28a745;
-    --dark: #1e293b;
-    --light: #ffffff;
-    --gray: #64748b;
+    --dark-blue: #1e293b;
+    --white: #ffffff;
+    --gray-bg: #f0f4f8;
 }
 
-/* --- Login Page Styles โดยรุ่นพี่ --- */
-.login-page {
-    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.login-page {
+    font-family: 'Kanit', sans-serif;
+    background: linear-gradient(135deg, var(--gray-bg) 0%, var(--secondary) 100%);
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-}
-
-.login-container {
-    width: 100%;
-    max-width: 400px;
-    padding: 20px;
 }
 
 .login-box {
-    background: #ffffff;
+    background: var(--white);
     padding: 40px;
     border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(0, 86, 179, 0.1);
+    box-shadow: 0 15px 35px rgba(0, 86, 179, 0.15);
+    width: 100%;
+    max-width: 420px;
     text-align: center;
 }
 
-.login-header i {
-    color: var(--primary); /* ใช้ตัวแปรสีน้ำเงินที่เราตั้งไว้จ้ะ */
+.hospital-logo i {
+    color: var(--primary);
     margin-bottom: 15px;
 }
 
-.login-header h2 {
-    margin-bottom: 10px;
-    color: #1e293b;
+.hospital-logo h2 {
+    color: var(--dark-blue);
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    font-weight: 600;
 }
 
+.hospital-logo p {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+/* ส่วนของฟอร์ม */
 .input-group {
     text-align: left;
     margin-bottom: 20px;
@@ -47,50 +58,59 @@
 
 .input-group label {
     display: block;
-    margin-bottom: 8px;
     font-size: 0.9rem;
-    color: #64748b;
+    color: var(--dark-blue);
+    margin-bottom: 8px;
+    font-weight: 400;
 }
 
 .input-group input {
     width: 100%;
     padding: 12px 15px;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    font-family: 'Kanit';
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    font-family: 'Kanit', sans-serif;
     outline: none;
-    transition: 0.3s;
+    transition: all 0.3s ease;
 }
 
 .input-group input:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+    box-shadow: 0 0 0 4px rgba(0, 86, 179, 0.1);
 }
 
+/* ปุ่ม Login */
 .btn-login {
     width: 100%;
     background: var(--primary);
     color: white;
-    padding: 12px;
+    padding: 14px;
     border: none;
-    border-radius: 10px;
-    font-size: 1rem;
+    border-radius: 12px;
+    font-size: 1.1rem;
     font-weight: 600;
     cursor: pointer;
     transition: 0.3s;
+    margin-top: 10px;
 }
 
 .btn-login:hover {
     background: #004494;
     transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
 }
 
 .login-footer {
     margin-top: 25px;
     font-size: 0.85rem;
+    color: #94a3b8;
 }
 
 .login-footer a {
-    text-decoration: none;
     color: var(--primary);
+    text-decoration: none;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
 }
