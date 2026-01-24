@@ -78,3 +78,41 @@ th {
   display: block;
   width: 100%;
 }
+
+/* --- ส่วนเพิ่มเติมสำหรับสถานะผู้ป่วย --- */
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  display: inline-block;
+  text-align: center;
+  min-width: 80px;
+}
+
+/* สีส้มสำหรับรอตรวจ */
+.status-badge.waiting {
+  background-color: #fef3c7;
+  color: #d97706;
+  border: 1px solid #fbbf24;
+}
+
+/* สีน้ำเงินสำหรับกำลังตรวจ */
+.status-badge.processing {
+  background-color: #e0f2fe;
+  color: #0284c7;
+  border: 1px solid #7dd3fc;
+}
+
+/* สีเขียวสำหรับตรวจแล้ว */
+.status-badge.completed {
+  background-color: #dcfce7;
+  color: #16a34a;
+  border: 1px solid #86efac;
+}
+
+/* ทำให้ Logo มีเอฟเฟกต์เวลาชี้ */
+.side-logo:hover {
+  filter: brightness(1.2);
+  transition: 0.3s;
+}

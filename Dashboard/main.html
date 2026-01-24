@@ -9,7 +9,9 @@
 </head>
 <body>
     <aside class="sidebar">
-        <div class="side-logo">🏥 DOKKAMTAI</div>
+        <a href="main.html" style="text-decoration: none; color: inherit;">
+            <div class="side-logo">🏥 DOKKAMTAI</div>
+        </a>
         <nav class="side-menu">
             <a href="#" class="active"><i class="fas fa-file-medical"></i> ใบ Lab</a>
             <a href="#"><i class="fas fa-vial"></i> รับ Lab</a>
@@ -47,6 +49,7 @@
                         <th>HN</th>
                         <th>LIS No.</th>
                         <th>อายุ</th>
+                        <th>สถานะ</th> 
                     </tr>
                 </thead>
                 <tbody>
@@ -61,7 +64,9 @@
                         <td>000055555</td>
                         <td>002123455</td>
                         <td>21</td>
+                        <td><span class="status-badge processing">กำลังตรวจ</span></td>
                     </tr>
+
                     <tr>
                         <td>2</td>
                         <td>31/12/68 23:59</td>
@@ -69,6 +74,17 @@
                         <td>002354869</td>
                         <td>002153584</td>
                         <td>20</td>
+                        <td><span class="status-badge waiting">รอตรวจ</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td>3</td>
+                        <td>24/01/69 09:00</td>
+                        <td>นางสาวปัฐมาภรณ์ กองแปง</td>
+                        <td>002491911</td>
+                        <td>002199887</td>
+                        <td>19</td>
+                        <td><span class="status-badge completed">ตรวจแล้ว</span></td>
                     </tr>
                 </tbody>
             </table>
