@@ -19,3 +19,21 @@ function confirmPostpone() {
         alert("กรุณาระบุวันนัดใหม่ก่อนนะจ๊ะเด็กน้อย!");
     }
 }
+
+// เปิด-ปิด Side Bar
+const toggleBtn = document.getElementById('toggle-btn');
+const sidebar = document.getElementById('sidebar');
+
+if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('collapsed');
+        
+        // เปลี่ยนไอคอนปุ่มเวลาเปิด-ปิดจ้ะ
+        const icon = toggleBtn.querySelector('i');
+        if (sidebar.classList.contains('collapsed')) {
+            icon.classList.replace('fa-bars', 'fa-chevron-right');
+        } else {
+            icon.classList.replace('fa-chevron-right', 'fa-bars');
+        }
+    });
+}

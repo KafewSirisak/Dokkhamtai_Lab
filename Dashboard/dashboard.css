@@ -316,3 +316,47 @@ th {
 .btn-confirm-postpone:active {
     transform: translateY(0);
 }
+
+/* ปรับการวาง Header ใน Sidebar */
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.toggle-btn {
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.toggle-btn:hover { color: white; }
+
+/* เมื่อ Sidebar ถูกย่อ (Collapsed) */
+.sidebar.collapsed {
+    width: 55px; /* หดเหลือแค่พอโชว์ไอคอนจ้ะ */
+}
+
+.sidebar.collapsed .side-logo,
+.sidebar.collapsed span {
+    display: none; /* ซ่อนตัวหนังสือจ้ะ */
+}
+
+.sidebar.collapsed .side-menu a {
+    text-align: center;
+    padding: 15px 0;
+}
+
+.sidebar.collapsed .side-menu i {
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+/* เพิ่ม Transition ให้ลื่นไหล */
+.sidebar {
+    transition: width 0.3s ease;
+}

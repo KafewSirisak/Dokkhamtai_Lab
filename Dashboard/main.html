@@ -9,22 +9,27 @@
 </head>
 <body>
     
-    <aside class="sidebar">
-        <a href="main.html" style="text-decoration: none; color: inherit;">
-            <div class="side-logo">🏥 DOKKAMTAI</div>
-        </a>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="main.html" style="text-decoration: none; color: inherit;">
+                <div class="side-logo">🏥 DOKKAMTAI</div>
+            </a>
+            <button id="toggle-btn" class="toggle-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
         <nav class="side-menu">
-            <a href="#" class="active"><i class="fas fa-file-medical"></i> ใบ Lab</a>
-            <a href="#"><i class="fas fa-vial"></i> รับ Lab</a>
-            <a href="#"><i class="fas fa-clipboard-list"></i> รายงาน Lab</a>
-            <a href="#"><i class="fas fa-tools"></i> เครื่องมือ</a>
+            <a href="#" class="active" title="ใบ Lab"><i class="fas fa-file-medical"></i> <span>ใบ Lab</span></a>
+            <a href="#" title="รับ Lab"><i class="fas fa-vial"></i> <span>รับ Lab</span></a>
+            <a href="#" title="รายงาน Lab"><i class="fas fa-clipboard-list"></i> <span>รายงาน Lab</span></a>
+            <a href="#" title="เครื่องมือ"><i class="fas fa-tools"></i> <span>เครื่องมือ</span></a>
         </nav>
         <div class="user-info">
-            <p><i class="fas fa-user-circle"></i> นพ. ศิริศักดิ์ (Staff)</p>
-            <a href="../Login/login.html">ออกจากระบบ</a>
+            <p><i class="fas fa-user-circle"></i> <span>นพ. ศิริศักดิ์</span></p>
+            <a href="../Login/login.html" title="ออกจากระบบ"><i class="fas fa-sign-out-alt"></i> <span>ออกจากระบบ</span></a>
         </div>
     </aside>
-
+    
     <main class="content">
         <header class="top-bar">
             <div class="search-section">
