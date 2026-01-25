@@ -37,3 +37,18 @@ if (toggleBtn) {
         }
     });
 }
+
+// HN กรอกได้ 9 ตัว
+const hnInput = document.getElementById('hn-input');
+
+if (hnInput) {
+    hnInput.addEventListener('input', function(e) {
+        // กรองเอาเฉพาะตัวเลขเท่านั้น ถ้ามีตัวอักษรอื่นโผล่มาจะถูกลบทิ้งทันทีจ้ะ
+        this.value = this.value.replace(/[^0-9]/g, '');
+        
+        // ตรวจสอบเผื่อกรณีการก๊อปปี้มาวางไม่ให้เกิน 9 หลักจ้ะ
+        if (this.value.length > 9) {
+            this.value = this.value.slice(0, 9);
+        }
+    });
+}
