@@ -16,7 +16,7 @@ body {
 }
 
 /* Header */
-.header {
+/* .header {
   background: linear-gradient(90deg, #3b82f6, #0ea5e9);
   color: #fff;
   padding: 14px 20px;
@@ -46,7 +46,7 @@ body {
   width: 34px;
   height: 34px;
   cursor: pointer;
-}
+} */
 
 /* Cards */
 .card {

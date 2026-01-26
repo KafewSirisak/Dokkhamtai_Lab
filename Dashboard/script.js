@@ -92,3 +92,23 @@ function switchTab(element, mode, color) {
     // 3. แจ้งเตือนจำลองการโหลดข้อมูล (ในอนาคตเอาไปดึง API ได้จ้ะ)
     console.log("เปลี่ยนโหมดข้อมูลเป็น: " + mode);
 }
+
+// ฟังก์ชันสำหรับเปิด-ปิด Modal รายงาน Lab
+function openReportModal() {
+    document.getElementById('reportModal').style.display = 'flex';
+}
+
+function closeReportModal() {
+    document.getElementById('reportModal').style.display = 'none';
+}
+
+// ปรับปรุงฟังก์ชันปิด Modal เมื่อคลิกข้างนอกให้รองรับหน้าต่างใหม่ด้วยจ้ะ
+window.onclick = function(event) {
+    const labModal = document.getElementById('labOrderModal');
+    const postponeModal = document.getElementById('postponeModal');
+    const reportModal = document.getElementById('reportModal');
+    
+    if (event.target == labModal) closeLabOrderModal();
+    if (event.target == postponeModal) closePostpone();
+    if (event.target == reportModal) closeReportModal();
+}

@@ -21,13 +21,28 @@
         <nav class="side-menu">
             <a href="#" class="active" title="ใบ Lab"><i class="fas fa-file-medical"></i> <span>ใบ Lab</span></a>
             <a href="#" title="รับ Lab"><i class="fas fa-vial"></i> <span>รับ Lab</span></a>
-            <a href="#" title="รายงาน Lab"><i class="fas fa-clipboard-list"></i> <span>รายงาน Lab</span></a>
+            <a href="javascript:void(0)" onclick="openReportModal()" title="รายงาน Lab">
+                <i class="fas fa-clipboard-list"></i> <span>รายงาน Lab</span>
+            </a>
             <a href="javascript:void(0)" onclick="openLabOrderModal()">
                 <i class="fas fa-file-medical-alt"></i> <span>ใบสั่ง Lab</span>
             </a>
             <!-- <a href="#" class="active"><i class="fas fa-file-medical"></i> <span>ใบ Lab (รายการ)</span></a> -->
             <a href="#" title="เครื่องมือ"><i class="fas fa-tools"></i> <span>เครื่องมือ</span></a>
         </nav>
+
+        <div id="reportModal" class="modal-overlay" style="display: none;">
+            <div class="modal" style="max-width: 95%; width: 1250px; height: 90vh;">
+                <div class="modal-header" style="background: linear-gradient(90deg, #3b82f6, #0ea5e9);">
+                    <h2><i class="fas fa-clipboard-check"></i> รายงานและผลตรวจทางห้องปฏิบัติการ</h2>
+                    <button class="close-btn" onclick="closeReportModal()">×</button>
+                </div>
+                <div class="modal-body" style="padding: 0; flex: 1;">
+                    <iframe src="../Report/Report.html" style="width: 100%; height: 100%; border: none;"></iframe>
+                </div>
+            </div>
+        </div>
+        
         <div id="labOrderModal" class="modal-overlay">
             <div class="modal">
                 <div class="modal-header">
