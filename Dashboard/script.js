@@ -73,3 +73,22 @@ window.onclick = function(event) {
         closePostpone();
     }
 }
+
+// Folder Tab
+function switchTab(element, mode, color) {
+    // 1. เปลี่ยนสถานะปุ่ม Tab
+    document.querySelectorAll('.tab-item').forEach(tab => {
+        tab.classList.remove('active');
+        tab.style.backgroundColor = ""; // รีเซ็ตสีพื้นหลัง Tab อื่น
+    });
+    element.classList.add('active');
+
+    // 2. เปลี่ยนสีหัวตารางตามโหมด
+    const tableHead = document.querySelectorAll('#table-head th');
+    tableHead.forEach(th => {
+        th.style.backgroundColor = color;
+    });
+
+    // 3. แจ้งเตือนจำลองการโหลดข้อมูล (ในอนาคตเอาไปดึง API ได้จ้ะ)
+    console.log("เปลี่ยนโหมดข้อมูลเป็น: " + mode);
+}

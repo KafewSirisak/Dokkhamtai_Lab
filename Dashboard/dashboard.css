@@ -435,3 +435,45 @@ iframe {
   height: 100%;
   border: none;
 }
+
+.tab-folder-container {
+    display: flex;
+    margin-top: 20px;
+    gap: 5px;
+    padding-left: 10px;
+}
+
+.tab-item {
+    padding: 12px 25px;
+    background: #e2e8f0; /* สีโฟลเดอร์ที่ยังไม่ได้เลือก */
+    border-radius: 15px 15px 0 0;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #64748b;
+    transition: all 0.3s ease;
+    border: 1px solid #cbd5e1;
+    border-bottom: none;
+    position: relative;
+    top: 1px; /* ให้ทับขอบตารางพอดี */
+}
+
+/* สไตล์เมื่อ Tab ถูกเลือก */
+.tab-item.active {
+    background: white;
+    color: var(--primary);
+    font-weight: 600;
+    z-index: 2;
+    padding-top: 8px;
+    margin-top: -4px; /* ให้ดูนูนขึ้นมาจ้ะ */
+}
+
+/* ปรับแต่งตารางให้เข้ากับโฟลเดอร์ */
+table {
+    margin-top: 0 !important; /* ให้ติดกับหูโฟลเดอร์จ้ะ */
+    border-top: 2px solid #cbd5e1;
+}
+
+/* สีพื้นหลังหัวข้อตารางที่จะเปลี่ยนไปตาม Tab */
+#table-head tr th {
+    transition: background-color 0.4s ease;
+}

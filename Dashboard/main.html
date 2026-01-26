@@ -64,6 +64,12 @@
                 <h3><i class="fas fa-list"></i> รายการคนไข้รอตรวจ</h3>
             </div>
 
+            <div class="tab-folder-container">
+                <div class="tab-item active" onclick="switchTab(this, 'order', '#eef2ff')" data-target="order">แยกตามใบสั่ง</div>
+                <div class="tab-item" onclick="switchTab(this, 'individual', '#f0fdf4')" data-target="individual">แยกตามรายบุคคล</div>
+                <div class="tab-item" onclick="switchTab(this, 'lab-item', '#fff7ed')" data-target="lab-item">แยกตามรายการ Lab</div>
+            </div>
+
             <table>
                 <thead>
                     <tr>
@@ -80,9 +86,9 @@
                 <tbody>
                     <tr>
                         <td>1</td>
-                        <td>30/12/68 17:55</td>
+                        <td>30/12/68 - 17:55</td>
                         <td>
-                            <a href="patient_profile.html" target="_blank" id="pongsakorn">
+                            <a href="patient_profile.html" target="_blank" id="pongsakorn" placeholder="testๆ">
                                 นายพงศกร นอนในคาบ
                             </a>
                         </td>
@@ -93,7 +99,7 @@
                     </tr>
                     <tr>
                         <td>2</td>
-                        <td>31/12/68 23:59</td>
+                        <td>31/12/68 - 23:59</td>
                         <td>นางสาวสโรชา ช้างทอง</td>
                         <td>002354869</td>
                         <td>002153584</td>
@@ -102,7 +108,7 @@
                     </tr>
                     <tr>
                         <td>3</td>
-                        <td>24/01/69 09:00</td>
+                        <td>24/01/69 - 09:00</td>
                         <td>นางสาวปัฐมาภรณ์ กองแปง</td>
                         <td>002491911</td>
                         <td>002199887</td>
