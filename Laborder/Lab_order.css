@@ -21,10 +21,19 @@ button {
   font-size: 14px;
 }
 
-.btn-primary { background: #2c7be5; color: #fff; }
-.btn-success { background: #22c55e; color: #fff; }
+.btn-primary {
+  background: #2c7be5;
+  color: #fff;
+}
+.btn-success {
+  background: #22c55e;
+  color: #fff;
+}
 /* .btn-warning { background: #f59e0b; color: #fff; } */
-.btn-danger  { background: #ef4444; color: #fff; }
+.btn-danger {
+  background: #ef4444;
+  color: #fff;
+}
 
 /* .modal-overlay {
   position: fixed;
@@ -46,9 +55,12 @@ button {
 } */
 
 .lab-order-content {
-  padding: 10px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
   background: #ffffff;
-} 
+}
 
 .modal {
   box-shadow: none !important;
@@ -72,17 +84,26 @@ button {
   font-weight: 500;
 }
 
+.modal-body {
+  /* flex: 1; */
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 20px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
 .close-btn {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255, 255, 255, 0.2);
   width: 36px;
   height: 36px;
   border-radius: 50%;
   color: #fff;
   font-size: 20px;
-}
-
-.modal-body {
-  padding: 20px;
 }
 
 .form-row {
@@ -140,14 +161,6 @@ button {
 
 .checkbox-list input {
   margin-right: 8px;
-}
-
-.modal-footer {
-  display: flex;
-  justify-content: space-between;
-  padding: 16px 20px;
-  border-top: 1px solid #e2e8f0;
-  background: #f8fafc;
 }
 
 .footer-left button {

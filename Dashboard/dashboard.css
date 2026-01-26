@@ -385,8 +385,25 @@ th {
 }
 
 #labOrderModal .modal {
+  max-width: 95%;
+  width: 1000px;
+  height: 68%;
+  max-height: 95vh;
   display: flex;
   flex-direction: column;
+}
+
+#labOrderModal .modal-body {
+  flex: 1;
+  padding: 0;
+  overflow: hidden;
+}
+
+#labOrderModal iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block; 
 }
 
 #labOrderModal .modal-body iframe {
