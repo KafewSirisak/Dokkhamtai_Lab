@@ -52,3 +52,24 @@ if (hnInput) {
         }
     });
 }
+
+// ใบสั่ง Lab
+function openLabOrderModal() {
+    document.getElementById('labOrderModal').style.display = 'flex';
+}
+
+function closeLabOrderModal() {
+    document.getElementById('labOrderModal').style.display = 'none';
+}
+
+// แถม: ปิด Modal เมื่อคลิกพื้นที่ข้างนอกจ้ะ
+window.onclick = function(event) {
+    const labModal = document.getElementById('labOrderModal');
+    const postponeModal = document.getElementById('postponeModal');
+    if (event.target == labModal) {
+        closeLabOrderModal();
+    }
+    if (event.target == postponeModal) {
+        closePostpone();
+    }
+}
