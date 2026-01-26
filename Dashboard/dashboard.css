@@ -403,7 +403,7 @@ th {
   width: 100%;
   height: 100%;
   border: none;
-  display: block; 
+  display: block;
 }
 
 #labOrderModal .modal-body iframe {
@@ -437,43 +437,67 @@ iframe {
 }
 
 .tab-folder-container {
-    display: flex;
-    margin-top: 20px;
-    gap: 5px;
-    padding-left: 10px;
+  display: flex;
+  margin-top: 20px;
+  gap: 5px;
+  padding-left: 10px;
 }
 
 .tab-item {
-    padding: 12px 25px;
-    background: #e2e8f0; /* สีโฟลเดอร์ที่ยังไม่ได้เลือก */
-    border-radius: 15px 15px 0 0;
-    cursor: pointer;
-    font-size: 0.95rem;
-    color: #64748b;
-    transition: all 0.3s ease;
-    border: 1px solid #cbd5e1;
-    border-bottom: none;
-    position: relative;
-    top: 1px; /* ให้ทับขอบตารางพอดี */
+  padding: 12px 25px;
+  background: #e2e8f0; /* สีโฟลเดอร์ที่ยังไม่ได้เลือก */
+  border-radius: 15px 15px 0 0;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #64748b;
+  transition: all 0.3s ease;
+  border: 1px solid #cbd5e1;
+  border-bottom: none;
+  position: relative;
+  top: 1px; /* ให้ทับขอบตารางพอดี */
 }
 
 /* สไตล์เมื่อ Tab ถูกเลือก */
 .tab-item.active {
-    background: white;
-    color: var(--primary);
-    font-weight: 600;
-    z-index: 2;
-    padding-top: 8px;
-    margin-top: -4px; /* ให้ดูนูนขึ้นมาจ้ะ */
+  background: white;
+  color: var(--primary);
+  font-weight: 600;
+  z-index: 2;
+  padding-top: 8px;
+  margin-top: -4px; /* ให้ดูนูนขึ้นมาจ้ะ */
 }
 
 /* ปรับแต่งตารางให้เข้ากับโฟลเดอร์ */
 table {
-    margin-top: 0 !important; /* ให้ติดกับหูโฟลเดอร์จ้ะ */
-    border-top: 2px solid #cbd5e1;
+  margin-top: 0 !important; /* ให้ติดกับหูโฟลเดอร์จ้ะ */
+  border-top: 2px solid #cbd5e1;
 }
 
 /* สีพื้นหลังหัวข้อตารางที่จะเปลี่ยนไปตาม Tab */
 #table-head tr th {
-    transition: background-color 0.4s ease;
+  transition: background-color 0.4s ease;
+}
+
+#pongsakorn::after {
+  content: "คลิกเพื่อดูข้อมูล";
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-25%) translateY(85%);
+  background-color: #1e293b; /* สีน้ำเงินเข้มเดียวกับ Sidebar */
+  color: white;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#pongsakorn:hover::after {
+  opacity: 1;
+  visibility: visible;
+  bottom: 110%; /* ขยับขึ้นมานิดๆ ตอนโชว์จ้ะ */
 }
