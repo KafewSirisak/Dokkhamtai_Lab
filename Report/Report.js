@@ -18,15 +18,6 @@ confirmAllBtn.addEventListener("click", () => {
   alert("ยืนยันผลทั้งหมดเรียบร้อยแล้ว");
 });
 
-// Unlock buttons
-document.querySelectorAll(".unlock-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const row = btn.closest("tr");
-    const input = row.querySelector(".result-input");
-    input.disabled = !input.disabled;
-    btn.textContent = input.disabled ? "Unlock" : "Lock";
-  });
-});
 
 document.querySelectorAll("input[name='labAction1'], input[name='labAction2']")
   .forEach(radio => {
