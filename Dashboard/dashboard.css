@@ -10,7 +10,7 @@ body {
   background: var(--bg);
   margin: 0;
   display: flex;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 .sidebar {

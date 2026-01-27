@@ -118,3 +118,23 @@ h3 {
     font-size: 1.1rem;
 }
 
+.vital-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.vital-item {
+    background: #eff6ff;
+    padding: 10px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+    font-size: 0.9rem;
+}
+
+.history-section {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px dashed #cbd5e1;
+}
