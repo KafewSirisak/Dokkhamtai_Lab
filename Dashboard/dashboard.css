@@ -10,6 +10,7 @@ body {
   background: var(--bg);
   margin: 0;
   display: flex;
+  overflow: hidden;
 }
 
 .sidebar {
@@ -185,6 +186,7 @@ th {
   color: #e11d48; /* ตัวหนังสือสีแดงเข้ม */
   border: 1px solid #fda4af;
   padding: 10px 20px;
+  margin-top: 10px;
   border-radius: 10px;
   font-weight: 400;
   cursor: pointer;
