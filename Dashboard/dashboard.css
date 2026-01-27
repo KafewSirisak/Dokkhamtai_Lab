@@ -401,6 +401,7 @@ th {
   flex: 1;
   padding: 0;
   overflow: hidden;
+  display: flex;
 }
 
 #labOrderModal iframe {
@@ -542,7 +543,10 @@ table {
 #labOrderModal .modal {
   max-width: 95%;
   width: 1000px;
-  height: 800px; /* กลับมาใช้ความสูงที่น้องกาฟิวชอบจ้ะ */
+  height: 650px; /* กลับมาใช้ความสูงที่น้องกาฟิวชอบจ้ะ */
+  max-height: 95vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* คลาสเฉพาะสำหรับรายงานผล Lab (กว้างพิเศษ) */

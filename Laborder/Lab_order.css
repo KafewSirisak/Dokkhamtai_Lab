@@ -55,7 +55,7 @@ button {
 } */
 
 .lab-order-content {
-  height: auto;
+  height: 100%;
   display: flex;
   flex-direction: column;
   padding: 0;
@@ -85,7 +85,7 @@ button {
 }
 
 .modal-body {
-  /* flex: 1; */
+  flex: 1;
   overflow-y: auto;
   padding: 20px;
 }
@@ -97,6 +97,7 @@ button {
   border-top: 1px solid #e2e8f0;
   background: #f8fafc;
 }
+
 .close-btn {
   background: rgba(255, 255, 255, 0.2);
   width: 36px;
