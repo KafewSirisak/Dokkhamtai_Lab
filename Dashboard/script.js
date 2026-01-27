@@ -1,24 +1,6 @@
-// ฟังก์ชันเปิด Modal เลื่อนนัด
-function showPostponeModal(name) {
-    document.getElementById('patientNameDisplay').value = name;
-    document.getElementById('postponeModal').style.display = 'flex';
-}
-
-// ฟังก์ชันปิด Modal
-function closePostpone() {
-    document.getElementById('postponeModal').style.display = 'none';
-}
-
-// ฟังก์ชันยืนยัน
-function confirmPostpone() {
-    const newDate = document.getElementById('newAppointmentDate').value;
-    if (newDate) {
-        alert("อารา อารา~ เลื่อนนัดเป็นวันที่ " + newDate + " เรียบร้อยแล้วจ้ะ!");
-        closePostpone();
-    } else {
-        alert("กรุณาระบุวันนัดใหม่ก่อนนะจ๊ะเด็กน้อย!");
-    }
-}
+// ==========================================
+// 🏥 ส่วนของระบบหลัก (น้องกาฟิว)
+// ==========================================
 
 // เปิด-ปิด Side Bar
 const toggleBtn = document.getElementById('toggle-btn');
@@ -27,70 +9,72 @@ const sidebar = document.getElementById('sidebar');
 if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
         sidebar.classList.toggle('collapsed');
-        
-        // เปลี่ยนไอคอนปุ่มเวลาเปิด-ปิดจ้ะ
         const icon = toggleBtn.querySelector('i');
-        if (sidebar.classList.contains('collapsed')) {
-            icon.classList.replace('fa-bars', 'fa-chevron-right');
-        } else {
-            icon.classList.replace('fa-chevron-right', 'fa-bars');
-        }
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-chevron-right');
     });
 }
 
-// HN กรอกได้ 9 ตัว
+// ควบคุมการกรอก HN ให้เป็นตัวเลข 9 หลัก
 const hnInput = document.getElementById('hn-input');
-
 if (hnInput) {
-    hnInput.addEventListener('input', function(e) {
-        // กรองเอาเฉพาะตัวเลขเท่านั้น ถ้ามีตัวอักษรอื่นโผล่มาจะถูกลบทิ้งทันทีจ้ะ
-        this.value = this.value.replace(/[^0-9]/g, '');
-        
-        // ตรวจสอบเผื่อกรณีการก๊อปปี้มาวางไม่ให้เกิน 9 หลักจ้ะ
-        if (this.value.length > 9) {
-            this.value = this.value.slice(0, 9);
-        }
+    hnInput.addEventListener('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 9);
     });
 }
 
-// ใบสั่ง Lab
-function openLabOrderModal() {
-    document.getElementById('labOrderModal').style.display = 'flex';
+// ระบบ Modal เลื่อนนัด
+function showPostponeModal(name) {
+    document.getElementById('patientNameDisplay').value = name;
+    document.getElementById('postponeModal').style.display = 'flex';
 }
 
-function closeLabOrderModal() {
-    document.getElementById('labOrderModal').style.display = 'none';
+function closePostpone() {
+    document.getElementById('postponeModal').style.display = 'none';
 }
 
-// แถม: ปิด Modal เมื่อคลิกพื้นที่ข้างนอกจ้ะ
-window.onclick = function(event) {
-    const labModal = document.getElementById('labOrderModal');
-    const postponeModal = document.getElementById('postponeModal');
-    if (event.target == labModal) {
-        closeLabOrderModal();
-    }
-    if (event.target == postponeModal) {
+function confirmPostpone() {
+    const newDate = document.getElementById('newAppointmentDate').value;
+    if (newDate) {
+        alert("อารา อารา~ เลื่อนนัดเรียบร้อยแล้วจ้ะ!");
         closePostpone();
+    } else {
+        alert("กรุณาระบุวันนัดใหม่ก่อนนะจ๊ะเด็กน้อย!");
     }
 }
 
-// Folder Tab
+// ระบบ Folder Tab เปลี่ยนสีหัวตาราง
 function switchTab(element, mode, color) {
-    // 1. เปลี่ยนสถานะปุ่ม Tab
     document.querySelectorAll('.tab-item').forEach(tab => {
         tab.classList.remove('active');
-        tab.style.backgroundColor = ""; // รีเซ็ตสีพื้นหลัง Tab อื่น
+        tab.style.backgroundColor = "";
     });
     element.classList.add('active');
+    document.querySelectorAll('#table-head th').forEach(th => th.style.backgroundColor = color);
+    console.log("เปลี่ยนโหมดเป็น: " + mode);
+}
 
-    // 2. เปลี่ยนสีหัวตารางตามโหมด
-    const tableHead = document.querySelectorAll('#table-head th');
-    tableHead.forEach(th => {
-        th.style.backgroundColor = color;
-    });
+// ==========================================
+// 🔐 ส่วนของระบบ Authen (เชื่อมกับของเพื่อน)
+// ==========================================
 
-    // 3. แจ้งเตือนจำลองการโหลดข้อมูล (ในอนาคตเอาไปดึง API ได้จ้ะ)
-    console.log("เปลี่ยนโหมดข้อมูลเป็น: " + mode);
+// ฟังก์ชันแสดง/ซ่อน แจ้งเตือนสิทธิ
+function showAccessDenied() {
+    document.getElementById("accessModal").style.display = "flex";
+}
+
+function hideAccessDenied() {
+    document.getElementById("accessModal").style.display = "none";
+}
+
+// ฟังก์ชันเปิดใบสั่ง Lab แบบเช็กสิทธิ
+function openLabOrderModal() {
+    const isAuthorized = false; // จำลองว่าไม่มีสิทธิเข้าถึงจ้ะ
+    if (isAuthorized) {
+        document.getElementById('labOrderModal').style.display = 'flex';
+    } else {
+        showAccessDenied(); // เรียกใช้ระบบเตือนของเพื่อนจ้ะ
+    }
 }
 
 // ฟังก์ชันสำหรับเปิด-ปิด Modal รายงาน Lab
@@ -102,13 +86,31 @@ function closeReportModal() {
     document.getElementById('reportModal').style.display = 'none';
 }
 
-// ปรับปรุงฟังก์ชันปิด Modal เมื่อคลิกข้างนอกให้รองรับหน้าต่างใหม่ด้วยจ้ะ
-window.onclick = function(event) {
-    const labModal = document.getElementById('labOrderModal');
-    const postponeModal = document.getElementById('postponeModal');
-    const reportModal = document.getElementById('reportModal');
-    
-    if (event.target == labModal) closeLabOrderModal();
-    if (event.target == postponeModal) closePostpone();
-    if (event.target == reportModal) closeReportModal();
+function closeLabOrderModal() {
+    document.getElementById('labOrderModal').style.display = 'none';
 }
+
+// รวมเหตุการณ์คลิกปิดและปิดเมื่อคลิกข้างนอก
+window.onclick = function(event) {
+    const modals = {
+        'labOrderModal': closeLabOrderModal,
+        'postponeModal': closePostpone,
+        'reportModal': closeReportModal,
+        'accessModal': hideAccessDenied
+    };
+    
+    for (let id in modals) {
+        if (event.target == document.getElementById(id)) {
+            modals[id]();
+        }
+    }
+}
+
+// ผูก Event ให้ปุ่มปิดของเพื่อนเมื่อโหลดหน้าเสร็จ
+document.addEventListener("DOMContentLoaded", () => {
+    const closeAccessBtn = document.getElementById("closeAccessBtn");
+    const accessCloseX = document.querySelector(".access-close");
+    
+    if (closeAccessBtn) closeAccessBtn.addEventListener("click", hideAccessDenied);
+    if (accessCloseX) accessCloseX.addEventListener("click", hideAccessDenied);
+});
