@@ -258,6 +258,10 @@ th {
   font-size: 0.9rem;
 }
 
+.form-group {
+   margin-right: 30px;
+}
+
 .modal-body input[type="text"],
 .modal-body input[type="date"],
 .modal-body textarea {
@@ -426,7 +430,7 @@ th {
 }
 
 .modal-body {
-  padding: 0;
+  padding: 4%;
   height: calc(100% - 60px);
 }
 
@@ -514,4 +518,36 @@ table {
     display: block;
     border-bottom-left-radius: 20px;
     border-bottom-right-radius: 20px;
+}
+
+/* ลบหรือแก้ค่า .modal กลางที่เคยฟิกซ์ความสูงไว้เยอะๆ ออกจ้ะ */
+.modal {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  height: auto; /* ให้สูงตามเนื้อหาเป็นหลักจ้ะ */
+  
+}
+
+/* คลาสเฉพาะสำหรับหน้าต่างเลื่อนนัด (เล็กกระทัดรัด) */
+#postponeModal .modal {
+  max-width: 450px;
+  width: 90%;
+}
+
+/* คลาสเฉพาะสำหรับใบสั่ง Lab */
+#labOrderModal .modal {
+  max-width: 95%;
+  width: 1000px;
+  height: 800px; /* กลับมาใช้ความสูงที่น้องกาฟิวชอบจ้ะ */
+}
+
+/* คลาสเฉพาะสำหรับรายงานผล Lab (กว้างพิเศษ) */
+#reportModal .modal {
+  max-width: 95%;
+  width: 1250px;
+  height: 90vh;
 }
