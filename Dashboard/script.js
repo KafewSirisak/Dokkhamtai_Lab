@@ -36,10 +36,10 @@ function closePostpone() {
 function confirmPostpone() {
     const newDate = document.getElementById('newAppointmentDate').value;
     if (newDate) {
-        alert("อารา อารา~ เลื่อนนัดเรียบร้อยแล้วจ้ะ!");
+        alert("เลื่อนนัดเรียบร้อย");
         closePostpone();
     } else {
-        alert("กรุณาระบุวันนัดใหม่ก่อนนะจ๊ะเด็กน้อย!");
+        alert("กรุณาระบุวันนัด");
     }
 }
 
@@ -69,7 +69,7 @@ function hideAccessDenied() {
 
 // ฟังก์ชันเปิดใบสั่ง Lab แบบเช็กสิทธิ
 function openLabOrderModal() {
-    const isAuthorized = false; // จำลองว่าไม่มีสิทธิเข้าถึงจ้ะ
+    const isAuthorized = true; // กำหนดสิทธิ
     if (isAuthorized) {
         document.getElementById('labOrderModal').style.display = 'flex';
     } else {
