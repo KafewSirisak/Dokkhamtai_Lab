@@ -1,32 +1,25 @@
-/* ============================================================
-   1. หมวดการตั้งค่าเริ่มต้น (Root & Global Styles)
-   ============================================================ */
 :root {
-  --primary: #0056b3; /* สีน้ำเงินหลักของโรงพยาบาล */
-  --glass-bg: rgba(255, 255, 255, 0.75); /* สีขาวโปร่งแสงสำหรับทำกระจกฝ้า */
-  --glass-border: rgba(255, 255, 255, 0.3); /* ขอบกระจกจางๆ */
-  --dark-blue: #1e293b; /* สีน้ำเงินเข้มสำหรับตัวอักษร */
+  --primary: #0056b3; 
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.3); 
+  --dark-blue: #1e293b; 
 }
 
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box; /* คำนวณขนาดรวม Padding และ Border */
+  box-sizing: border-box; 
 }
 
-/* ============================================================
-   2. หมวดโครงสร้างพื้นหลัง (Background & Layout)
-   ============================================================ */
+/* พื้นหลัง */
 body.login-page {
   font-family: "Kanit", sans-serif;
-  /* พื้นหลังแบบ Gradient ที่ขยับได้ */
   background: linear-gradient(-45deg, #e0f2fe, #f0f9ff, #bae6fd, #e0f2fe);
   background-size: 400% 400%;
-  /* animation: gradientBG 15s ease infinite; /* เรียกใช้ Animation พื้นหลัง */
   height: 100vh;
   display: flex;
-  justify-content: center; /* จัดกลางแนวนอน */
-  align-items: center; /* จัดกลางแนวตั้ง */
+  justify-content: center; 
+  align-items: center; 
   overflow: hidden;
 }
 
