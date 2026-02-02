@@ -102,6 +102,7 @@
                         <th>อายุ</th>
                         <th>สถานะ</th> 
                         <th>ประเภทผู้ป่วย</th> 
+                        <th></th>
                     </tr>
                 </thead>
 
@@ -110,7 +111,7 @@
                         <td>1</td>
                         <td>30/12/68 - 17:55</td>
                         <td>
-                            <a href="patient_profile.html" target="_blank" id="pongsakorn">
+                            <a href="../Profile/patient_profile.html" target="_blank" id="pongsakorn">
                                 นายพงศกร นอนในคาบ
                             </a>
                         </td>
@@ -119,6 +120,11 @@
                         <td>21</td>
                         <td><span class="status-badge processing">กำลังตรวจ</span></td>
                         <td>OPD</td>
+                        <td>
+                            <button class="btn-view-icon" onclick="window.open('patient_profile.html', '_blank')" title="ดูข้อมูลผู้ป่วย">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
                     </tr>
                     <tr>
                         <td>2</td>
@@ -129,6 +135,11 @@
                         <td>20</td>
                         <td><span class="status-badge waiting">รอตรวจ</span></td>
                         <td>IPD</td>
+                        <td>
+                            <button class="btn-view-icon" title="ดูข้อมูลผู้ป่วย">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
                     </tr>
                     <tr>
                         <td>3</td>
@@ -139,6 +150,11 @@
                         <td>19</td>
                         <td><span class="status-badge completed">ตรวจแล้ว</span></td>
                         <td>OPD</td>
+                        <td>
+                            <button class="btn-view-icon" title="ดูข้อมูลผู้ป่วย">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
                     </tr>
                 </tbody>
             </table>

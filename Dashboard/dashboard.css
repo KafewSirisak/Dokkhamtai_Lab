@@ -557,3 +557,28 @@ table {
   width: 1250px;
   height: 90vh;
 }
+
+.btn-view-icon {
+    background-color: #f0f7ff;
+    color: var(--primary);
+    border: 1px solid #c2d9ff;
+    width: 35px; /* กำหนดขนาดให้เป็นวงกลมจ้ะ */
+    height: 35px;
+    border-radius: 50%; /* ทำให้เป็นวงกลมมน ๆ จ้ะ */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-view-icon:hover {
+    background-color: var(--primary);
+    color: white;
+    transform: scale(1.1); /* ขยายขนาดขึ้นนิดหน่อยเวลาเอาเมาส์วางจ้ะ */
+    box-shadow: 0 4px 10px rgba(0, 86, 179, 0.2);
+}
+
+.btn-view-icon i {
+    font-size: 1rem;
+}
