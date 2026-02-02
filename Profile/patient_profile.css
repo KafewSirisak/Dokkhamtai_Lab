@@ -90,40 +90,12 @@ body {
   color: var(--primary);
 }
 
+/* body data */
 h3 {
   margin-top: 30px;
   color: var(--primary);
   border-left: 5px solid var(--primary);
   padding-left: 10px;
-}
-
-/* --- ตกแต่งปุ่มปิดหน้าต่างโดยรุ่นพี่สาว --- */
-.btn-close-profile {
-  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-  color: #475569;
-  border: 1px solid #cbd5e1;
-  padding: 10px 20px;
-  border-radius: 12px;
-  font-family: "Kanit", sans-serif;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-}
-
-.btn-close-profile:hover {
-  background: #e11d48; /* เปลี่ยนเป็นสีแดงตอนเอาเมาส์วาง */
-  color: white;
-  border-color: #be123c;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(225, 29, 72, 0.2);
-}
-
-.btn-close-profile i {
-  font-size: 1.1rem;
 }
 
 .vital-grid {
@@ -141,8 +113,13 @@ h3 {
   font-size: 0.9rem;
 }
 
+/* history */
 .history-section {
   margin-top: 25px;
   padding-top: 15px;
   border-top: 1px dashed #cbd5e1;
+}
+
+#allergy span {
+  color: green;
 }
