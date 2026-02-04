@@ -120,6 +120,19 @@ h3 {
   border-top: 1px dashed #cbd5e1;
 }
 
-#allergy span {
+#allergy {
+  color: green;
+}
+
+/* service */
+table {
+  margin-top: 10px;
+}
+
+.t_header {
+  background: #eef2ff;
+}
+
+#result {
   color: green;
 }
