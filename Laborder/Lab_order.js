@@ -38,3 +38,13 @@ function clearAll() {
 function closeLabModal() {
   document.getElementById("labModal").style.display = "none";
 }
+
+// date
+document.addEventListener("DOMContentLoaded", () => {
+    const date = document.getElementById("date");
+    if (date) {
+        const today = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        dateElement.innerText = "วันที่: " + today.toLocaleDateString('th-TH', options);
+    }
+});
