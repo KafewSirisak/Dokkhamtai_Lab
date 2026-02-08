@@ -8,15 +8,15 @@ const db = mysql.createConnection({
     host: 'localhost',
     user: 'root',
     password: '', // ใส่รหัสผ่าน Heidi ของน้องนะจ๊ะ
-    database: 'Project' // ชื่อ Database ที่น้องสร้างจ้ะ
+    database: 'patient' // ชื่อ Database ที่น้องสร้างจ้ะ
 });
 
 // 2. ตั้งค่าให้ใช้ EJS จ้ะ
+app.set('views', path.join(__dirname, 'View')); 
 app.set('view engine', 'ejs');
-app.use(express.static('Project')); // ให้เรียกไฟล์ CSS/JS จากโฟลเดอร์เดิมได้จ้ะ
 
 // บอก Node.js ว่าไฟล์ CSS/JS อยู่ในโฟลเดอร์ 'app' จ้ะ
-app.use(express.static(path.join(__dirname, '../app')));
+app.use(express.static(path.join(__dirname, '../App')));
 
 // 3. รูทสำหรับหน้าหลัก (Dashboard) ดึงข้อมูลจากตาราง patient จ้ะ
 app.get('/', (req, res) => {
@@ -27,5 +27,7 @@ app.get('/', (req, res) => {
         res.render('main', { patients: results }); 
     });
 });
+
+
 
 app.listen(3000, () => console.log('Server is running on http://localhost:3000 ✨'));

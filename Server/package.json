@@ -1,26 +1,31 @@
 {
-  "name": "project",
+  "name": "Project",
   "version": "1.0.0",
   "description": "> [!NOTE]\r > *อธิบาย*",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "keywords": [],
+  "homepage": "https://github.com/KafewSirisak/Project#readme",
+  "bugs": {
+    "url": "https://github.com/KafewSirisak/Project/issues"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/KafewSirisak/Project.git"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
+  "author": "",
   "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/KafewSirisak/Project/issues"
+  "main": "main.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "homepage": "https://github.com/KafewSirisak/Project#readme",
   "dependencies": {
     "ejs": "^4.0.1",
     "express": "^5.2.1",
     "mysql2": "^3.16.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
   }
 }
