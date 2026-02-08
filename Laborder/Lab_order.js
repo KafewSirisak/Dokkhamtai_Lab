@@ -41,10 +41,16 @@ function closeLabModal() {
 
 // date
 document.addEventListener("DOMContentLoaded", () => {
-    const date = document.getElementById("date");
-    if (date) {
-        const today = new Date();
-        const options = { year: 'numeric', month: 'long', day: 'numeric' };
-        dateElement.innerText = "วันที่: " + today.toLocaleDateString('th-TH', options);
+    const dateInput = document.getElementById("lab-order-date");
+    if (dateInput) {
+        const now = new Date();
+        const options = { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric', 
+            hour: '2-digit', 
+            minute: '2-digit' 
+        };
+        dateInput.value = now.toLocaleDateString('th-TH', options);
     }
 });
