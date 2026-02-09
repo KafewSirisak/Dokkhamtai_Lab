@@ -168,8 +168,7 @@
                         <td><%= patient.patient_name %> <%= patient.patient_lastname %></td>
                         <td><%= patient.hn %></td>
                         <td>002123455</td> <td>21</td>
-                        <td><span class="status-badge processing">กำลังตรวจ</span></td>
-                        <td><%= patient.type %></td>
+                        <td><span class="status-badge processing"><%= patient.type %></span></td>
                         <td>
                             <!-- <button class="btn-view-icon" onclick="window.open('/patient/<%= patient.hn %>', '_blank')"> -->
                             <button class="btn-view-icon" onclick="window.open('/patient/', '_blank')">
