@@ -39,7 +39,7 @@
                     <button class="close-btn" onclick="closeReportModal()">×</button>
                 </div>
                 <div class="modal-body" id="report_body">
-                    <iframe src="../Report/Report.html" id="toReport"></iframe>
+                    <iframe src="/report" id="toReport"></iframe>
                 </div>
             </div>
         </div>
@@ -160,7 +160,7 @@
                     </tr>
                 </tbody> -->
                 
-                <% patients.forEach((patient, index) => { %>
+                <% patient.forEach((patient, index) => { %>
                     <tr>
                         <td><%= index + 1 %></td>
                         <td><%= patient.order_datetime || '30/12/68 - 17:55' %></td>
