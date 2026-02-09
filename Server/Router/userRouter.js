@@ -23,7 +23,9 @@ router.get('/main', (req, res) => {
 });
 
 router.get('/report', (req, res) => res.render('Report'));
-router.get('/lab-order', (req, res) => res.render('Lab_order'));
-router.get('/profile', (req, res) => res.render('patient_profile'));
+router.get('/order', (req, res) => res.render('Lab_order'));
+router.get('/authen', (req, res) => res.render('Authen'));
+router.get('/doctor', (req, res) => res.render('doctor_profile'));
+router.get('/patient', (req, res) => res.render('patient_profile'));
 
 module.exports = router;
