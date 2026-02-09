@@ -1,7 +1,17 @@
 const express = require('express');
 const mysql = require('mysql2');
 const path = require('path');
+const bodyParser = require('body-parser');
+const pool = require('../lib/mysqlpool')
+const bcrypt = require('bcrypt')
+const jwt = require('jsonwebtoken')
+const cookie = require('cookie-parser')
 const router = express.Router();
+
+router.use(cookie());
+
+router.use(bodyParser.urlencoded({ extended: true }));
+router.use(bodyParser.json());
 
 const db = mysql.createConnection({
     host: 'localhost',
@@ -10,8 +20,13 @@ const db = mysql.createConnection({
     database: 'patient' 
 });
 
-router.get('/', (req, res) => {
-    res.render('login');
+router.get('/login', (req, res) => {
+    const msg = req.query.msg
+    const username = req.cookies.username;
+    if (username)
+        res.redirect('member')
+    else
+        res.render('member/login', {registerStatus: msg})
 });
 
 router.get('/main', (req, res) => {
