@@ -12,7 +12,7 @@
     
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <a href="/" class="logo">
+            <a href="/main" class="logo">
                 <div class="side-logo">🏥 DOKKHAMTAI</div>
 
             </a>
@@ -95,21 +95,21 @@
             </div>
 
             <table>
-                <!-- <thead>
+               <thead>
                     <tr>
-                        <th>ลำดับ</th>
+                        <th class="t_center">ลำดับ</th>
                         <th>วัน เวลา</th>
                         <th>ชื่อ-นามสกุล</th>
                         <th>HN</th>
                         <th>LIS No.</th>
-                        <th>อายุ</th>
-                        <th>สถานะ</th> 
-                        <th>ประเภทผู้ป่วย</th> 
+                        <th class="t_center">อายุ</th>
+                        <th class="t_center">สถานะ</th> 
+                        <th class="t_center">ประเภทผู้ป่วย</th> 
                         <th></th>
                     </tr>
                 </thead>
 
-                <tbody>
+                 <!-- <tbody>
                     <tr>
                         <td>1</td>
                         <td>30/12/68 - 17:55</td>
@@ -161,17 +161,28 @@
                     </tr>
                 </tbody> -->
                 
-                <% patient.forEach((patient, index) => { %>
+                <% patient.forEach((p, index) => { %>
                     <tr>
-                        <td><%= index + 1 %></td>
-                        <td><%= patient.order_datetime || '30/12/68 - 17:55' %></td>
-                        <td><%= patient.patient_name %> <%= patient.patient_lastname %></td>
-                        <td><%= patient.hn %></td>
-                        <td>002123455</td> <td>21</td>
-                        <td><span class="status-badge processing"><%= patient.type %></span></td>
+                        <td class="t_center"><%= index + 1 %></td>
+                        <td><%= p.order_datetime || '30/12/68 - 17:55' %></td>
+                        <td><%= p.patient_name %> <%= p.patient_lastname %></td>
+                        <td><%= p.hn %></td>
+                        <td>002123455</td> <td class="t_center">21</td>
+                        <td class="t_center">
+                            <% 
+                                let statusClass = 'status-default'; // สีขาวเทา
+                                if (p.order_status === 'กำลังตรวจ') { statusClass = 'processing'; } // สีฟ้า
+                                else if (p.order_status === 'รอตรวจ') { statusClass = 'waiting'; } // สีเหลือง
+                                else if (p.order_status === 'ตรวจแล้ว') { statusClass = 'completed'; } // สีเขียว
+                            %>
+                            <span class="status-badge <%= statusClass %>">
+                                <%= p.order_status%>
+                            </span>
+                        </td>
+                        <td class="t_center"><%= p.type %></td>
                         <td>
-                            <!-- <button class="btn-view-icon" onclick="window.open('/patient/<%= patient.hn %>', '_blank')"> -->
-                            <button class="btn-view-icon" onclick="window.open('/patient/', '_blank')">
+                            <!-- <button class="btn-view-icon" onclick="window.open('/patient/<%= p.hn %>', '_blank')"> -->
+                            <button class="btn-view-icon" onclick="window.open('/patient/<%= p.hn %>', '_blank')">
                                 <i class="fas fa-eye"></i>
                             </button>
                         </td>

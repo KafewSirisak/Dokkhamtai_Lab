@@ -339,6 +339,7 @@ table {
 th {
   background: #eef2ff;
   color: var(--primary);
+  text-align: center;
 }
 
 th,
@@ -348,7 +349,7 @@ td {
   border-bottom: 1px solid #e2e8f0;
 }
 
-#pongsakorn {
+/* #pongsakorn {
   text-decoration: none;
   color: inherit;
   display: block;
@@ -376,6 +377,10 @@ td {
   visibility: visible;
   transition: all 0.3s ease;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+} */
+
+.t_center {
+  text-align: center;
 }
 
 .status-badge {
@@ -388,16 +393,22 @@ td {
   min-width: 80px;
 }
 
-.status-badge.waiting {
-  background-color: #fef3c7;
-  color: #d97706;
-  border: 1px solid #fbbf24;
+.status-badge.default {
+  background-color: #f0f0f0;
+  color: #666;
+  border: 1px solid #ccc;
 }
 
 .status-badge.processing {
   background-color: #e0f2fe;
   color: #0284c7;
   border: 1px solid #7dd3fc;
+}
+
+.status-badge.waiting {
+  background-color: #fef3c7;
+  color: #d97706;
+  border: 1px solid #fbbf24;
 }
 
 .status-badge.completed {
@@ -418,6 +429,7 @@ td {
   display: flex;
   align-items: center;
   justify-content: center;
+  margin: 0 auto;
 }
 
 .btn-view-icon:hover {

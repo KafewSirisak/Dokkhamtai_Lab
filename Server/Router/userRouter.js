@@ -15,7 +15,20 @@ router.get('/', (req, res) => {
 });
 
 router.get('/main', (req, res) => {
-    const query = 'SELECT * FROM patient';
+
+    const query = `
+        SELECT p.*, o.order_datetime, o.status as order_status 
+        FROM patient p
+        LEFT JOIN order_request o ON p.hn = o.hn
+        ORDER BY 
+            CASE 
+                WHEN o.status = 'กำลังตรวจ' THEN 2
+                WHEN o.status = 'รอตรวจ' THEN 3
+                WHEN o.status = 'ตรวจแล้ว' THEN 4
+                ELSE 1 
+            END ASC, o.order_datetime DESC
+    `;
+
     db.query(query, (err, results) => {
         if (err) throw err;
         res.render('main', { patient: results });
