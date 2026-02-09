@@ -116,3 +116,17 @@ body.login-page {
   filter: brightness(1.1);
   letter-spacing: 1px;
 }
+
+.login-error {
+  background: #fdecea;
+  color: #c0392b;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+div.login-error {
+  display: none;
+}

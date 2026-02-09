@@ -1,18 +1,43 @@
 const express = require('express');
-const mysql = require('mysql2');
+
 const path = require('path');
 const router = express.Router();
 
-const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: '', 
-    database: 'patient' 
+const bodyParser = require('body-parser');
+const pool = require('../lib/lib')
+
+router.use(bodyParser.urlencoded({ extended: true }));
+
+router.post('/login', (req, res) => {
+  const { username, password } = req.body;
+
+  const sql = `
+    SELECT * FROM user_account WHERE username = ? AND password = ? AND role = "Department Head"`;
+
+  pool.query(sql, [username, password], (err, results) =>{
+        if (err){
+            console.log(err)
+            res.render('login', {patient: results, msg: 'ระบบขัดข้อง กรุณาติดต่อผู้ดูแล'})
+        }else{
+            if (results.length == 0)
+                res.render('login', {msg: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'})
+            else{
+                res.render('main', {patient: results})
+            }
+        }
+    })
 });
 
 router.get('/', (req, res) => {
-    res.render('login');
+  res.redirect('/login');
 });
+
+router.get('/login', (req, res) => {
+  res.render('login', {
+    registerStatus: req.query.msg || null
+  });
+});
+
 
 router.get('/main', (req, res) => {
 
@@ -29,7 +54,7 @@ router.get('/main', (req, res) => {
             END ASC, o.order_datetime DESC
     `;
 
-    db.query(query, (err, results) => {
+    pool.query(query, (err, results) => {
         if (err) throw err;
         res.render('main', { patient: results });
     });
