@@ -14,18 +14,17 @@ router.post('/login', (req, res) => {
   const sql = `
     SELECT * FROM user_account WHERE username = ? AND password = ? AND role = "Department Head"`;
 
-  pool.query(sql, [username, password], (err, results) =>{
-        if (err){
-            console.log(err)
-            res.render('login', {patient: results, msg: 'ระบบขัดข้อง กรุณาติดต่อผู้ดูแล'})
-        }else{
-            if (results.length == 0)
-                res.render('login', {msg: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'})
-            else{
-                res.render('main', {patient: results})
-            }
-        }
-    })
+  pool.query(sql, [username, password], (err, results) => {
+    if (err) {
+      return res.render('login', { msg: 'System error' });
+    }
+
+    if (results.length === 0) {
+      return res.render('login', { msg: 'รหัสผู้ใช้หรือรหัสผ่านไม่ถูกต้อง' });
+    }
+
+    res.redirect('/main');
+  });
 });
 
 router.get('/', (req, res) => {
@@ -38,8 +37,7 @@ router.get('/login', (req, res) => {
   });
 });
 
-
-router.get('/main', (req, res) => {
+router.post('/main', (req, res) => {
 
     const query = `
         SELECT p.*, o.order_datetime, o.status as order_status 
@@ -56,8 +54,12 @@ router.get('/main', (req, res) => {
 
     pool.query(query, (err, results) => {
         if (err) throw err;
-        res.render('main', { patient: results });
+        res.render('main', { patient: [] });
     });
+});
+
+router.get('/main', (req, res) => {
+    res.render('main', { patient: [] });
 });
 
 router.get('/report', (req, res) => res.render('Report'));
