@@ -1,0 +1,29 @@
+const express = require('express');
+const mysql = require('mysql2');
+const path = require('path');
+const router = express.Router();
+
+const db = mysql.createConnection({
+    host: 'localhost',
+    user: 'root',
+    password: '', 
+    database: 'patient' 
+});
+
+router.get('/', (req, res) => {
+    res.render('login');
+});
+
+router.get('/main', (req, res) => {
+    const query = 'SELECT * FROM patient';
+    db.query(query, (err, results) => {
+        if (err) throw err;
+        res.render('main', { patient: results });
+    });
+});
+
+router.get('/report', (req, res) => res.render('Report'));
+router.get('/lab-order', (req, res) => res.render('Lab_order'));
+router.get('/profile', (req, res) => res.render('patient_profile'));
+
+module.exports = router;
