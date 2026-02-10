@@ -35,6 +35,14 @@ button {
   color: #fff;
 }
 
+#current-time {
+  color: #1e2735;
+}
+
+.realtime-clock {
+  margin-bottom: 10px;
+}
+
 /* .modal-overlay {
   position: fixed;
   inset: 0;
@@ -95,6 +103,7 @@ button {
     color: #1e293b;            
     font-weight: 600;          
     border: 1px solid #e2e8f0;
+    margin-bottom: 5px;
 }
 
 #lab-order-date {

@@ -2,7 +2,7 @@
 <html lang="th">
   <head>
     <meta charset="UTF-8" />
-    <title>ประวัติผู้ป่วย | นายพงศกร นอนในคาบ</title>
+    <title>ประวัติผู้ป่วย | <%= p.title %><%= p.patient_name %> <%= p.patient_lastname %></title>
     <link rel="stylesheet" href="/CSS/dashboard.css" />
     <link rel="stylesheet" href="/CSS/patient_profile.css" />
     <link
@@ -24,25 +24,25 @@
         <div class="profile-header">
           <i class="fas fa-user-circle fa-4x"></i>
           <div>
-            <h2>นายพงศกร นอนในคาบ</h2>
-            <p>HN: 000055555 | อายุ: 21 ปี</p>
-            <p class="patient_dob">ว/ด/ป เกิด: 04 กันยายน 2547</p>
+            <h2><%= p.title %><%= p.patient_name %> <%= p.patient_lastname %></h2>
+            <p>HN: <%= p.hn %> | อายุ: <%= p.age %> ปี</p>
+            <p class="patient_dob">ว/ด/ป เกิด: <%= p.birthdate %></p>
             <p class="badge">แพทย์ผู้รับผิดชอบ: นพ. ศิริศักดิ์</p>
           </div>
         </div>
 
         <div class="info-grid">
           <div class="info-item">
-            <label>สิทธิการรักษา</label><span>บัตรทอง (UC)</span>
+            <label>สิทธิการรักษา</label><span><%= p.health_coverage %></span>
           </div>
           <div class="info-item">
-            <label>ศาสนา / สัญชาติ</label><span>พุทธ / ไทย</span>
+            <label>ศาสนา / สัญชาติ</label><span><%= p.religion %> / <%= p.nationality %></span>
           </div>
           <div class="info-item">
-            <label>เบอร์โทรศัพท์</label><span>081-234-xxxx</span>
+            <label>เบอร์โทรศัพท์</label><span><%= p.phone %></span>
           </div>
           <div class="info-item">
-            <label>ที่อยู่</label><span>123 ม.5 ต.ดอกคำใต้ จ.พะเยา</span>
+            <label>ที่อยู่</label><span><%= p.address %></span>
           </div>
         </div>
 

@@ -94,12 +94,17 @@
                 <div class="tab-item" onclick="switchTab(this, 'appointment', '#fff7ed')" data-target="appointment">แยกตามรายการนัด Lab</div>
             </div>
 
+            <div class="realtime-clock">
+                <i class="fas fa-clock"></i> 
+                <span id="current-time">กำลังโหลดเวลา...</span>
+            </div>
+
             <table>
                <thead>
                     <tr>
                         <th class="t_center">ลำดับ</th>
-                        <th>วัน เวลา</th>
-                        <th>ชื่อ-นามสกุล</th>
+                        <th>วัน - เวลา</th>
+                        <th>ชื่อ - นามสกุล</th>
                         <th>HN</th>
                         <th>LIS No.</th>
                         <th class="t_center">อายุ</th>
@@ -116,7 +121,7 @@
                         <td><%= '30/12/68 - 17:55' || p.order_datetime %></td>
                         <td><%= p.title %> <%= p.patient_name %> <%= p.patient_lastname %></td>
                         <td><%= p.hn %></td>
-                        <td>002123455</td> <td class="t_center">21</td>
+                        <td><%= p.lis %></td> <td class="t_center"><%= p.age %></td>
                         <td class="t_center">
                             <% 
                                 let statusClass = 'status-default'; // สีขาวเทา
@@ -130,7 +135,6 @@
                         </td>
                         <td class="t_center"><%= p.type %></td>
                         <td>
-                            <!-- <button class="btn-view-icon" onclick="window.open('/patient/<%= p.hn %>', '_blank')"> -->
                             <button class="btn-view-icon" onclick="window.open('/patient/<%= p.hn %>', '_blank')">
                                 <i class="fas fa-eye"></i>
                             </button>

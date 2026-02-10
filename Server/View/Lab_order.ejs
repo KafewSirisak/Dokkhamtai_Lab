@@ -20,8 +20,12 @@
 
       <div class="modal-body">
         <div class="form-group date-group">
-          <p>วันที่สั่งแล็บ</p>
-          <input type="text" id="lab-order-date" readonly />
+          <label>วันที่สั่งแล็บ</label>
+          <div type="text" id="lab-order-date" readonly>
+            <div class="realtime-clock">
+                <span id="current-time">กำลังโหลดเวลา...</span>
+            </div>
+          </div>
         </div>
         <div class="form-row">
           <div class="form-group">

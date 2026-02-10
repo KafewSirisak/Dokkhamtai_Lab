@@ -114,3 +114,26 @@ document.addEventListener("DOMContentLoaded", () => {
     if (closeAccessBtn) closeAccessBtn.addEventListener("click", hideAccessDenied);
     if (accessCloseX) accessCloseX.addEventListener("click", hideAccessDenied);
 });
+
+function updateClock() {
+    const now = new Date();
+    
+    // ตั้งค่าการแสดงผลแบบไทย (วันที่ เดือน ปี เวลา)
+    const options = { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric', 
+        hour: '2-digit', 
+        minute: '2-digit', 
+        second: '2-digit' 
+    };
+    
+    const formatter = new Intl.DateTimeFormat('th-TH', options);
+    document.getElementById('current-time').innerText = formatter.format(now);
+}
+
+// สั่งให้ฟังก์ชันทำงานทุกๆ 1 วินาที (1000 มิลลิวินาที)
+setInterval(updateClock, 1000);
+
+// เรียกใช้ครั้งแรกทันทีที่โหลดหน้าจอ
+updateClock();
