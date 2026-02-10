@@ -164,7 +164,7 @@
                 <% patient.forEach((p, index) => { %>
                     <tr>
                         <td class="t_center"><%= index + 1 %></td>
-                        <td><%= p.order_datetime || '30/12/68 - 17:55' %></td>
+                        <td><%= '30/12/68 - 17:55' || p.order_datetime %></td>
                         <td><%= p.patient_name %> <%= p.patient_lastname %></td>
                         <td><%= p.hn %></td>
                         <td>002123455</td> <td class="t_center">21</td>
