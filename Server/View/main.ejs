@@ -105,67 +105,16 @@
                         <th class="t_center">อายุ</th>
                         <th class="t_center">สถานะ</th> 
                         <th class="t_center">ประเภทผู้ป่วย</th> 
-                        <th></th>
+                        <th>ดูข้อมูลผู้ป่วย</th>
                     </tr>
                 </thead>
 
-                 <!-- <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>30/12/68 - 17:55</td>
-                        <td>
-                            <a href="../Profile/patient_profile.html" target="_blank" id="pongsakorn">
-                                นายพงศกร นอนในคาบ
-                            </a>
-                        </td>
-                        <td>000055555</td>
-                        <td>002123455</td>
-                        <td>21</td>
-                        <td><span class="status-badge processing">กำลังตรวจ</span></td>
-                        <td>OPD</td>
-                        <td>
-                            <button class="btn-view-icon" onclick="window.open('../Profile/patient_profile.html', '_blank')" title="ดูข้อมูลผู้ป่วย">
-                                <i class="fas fa-eye"></i>      
-                            </button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>31/12/68 - 23:59</td>
-                        <td>นางสาวสโรชา ช้างทอง</td>
-                        <td>002354869</td>
-                        <td>002153584</td>
-                        <td>20</td>
-                        <td><span class="status-badge waiting">รอตรวจ</span></td>
-                        <td>IPD</td>
-                        <td>
-                            <button class="btn-view-icon" title="ดูข้อมูลผู้ป่วย">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>24/01/69 - 09:00</td>
-                        <td>นางสาวปัฐมาภรณ์ กองแปง</td>
-                        <td>002491911</td>
-                        <td>002199887</td>
-                        <td>19</td>
-                        <td><span class="status-badge completed">ตรวจแล้ว</span></td>
-                        <td>OPD</td>
-                        <td>
-                            <button class="btn-view-icon" title="ดูข้อมูลผู้ป่วย">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                        </td>
-                    </tr>
-                </tbody> -->
                 
                 <% patient.forEach((p, index) => { %>
                     <tr>
                         <td class="t_center"><%= index + 1 %></td>
-                        <td><%= p.order_datetime || '30/12/68 - 17:55' %></td>
-                        <td><%= p.patient_name %> <%= p.patient_lastname %></td>
+                        <td><%= '30/12/68 - 17:55' || p.order_datetime %></td>
+                        <td><%= p.title %> <%= p.patient_name %> <%= p.patient_lastname %></td>
                         <td><%= p.hn %></td>
                         <td>002123455</td> <td class="t_center">21</td>
                         <td class="t_center">
