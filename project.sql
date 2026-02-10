@@ -73,7 +73,11 @@ CREATE TABLE IF NOT EXISTS `health` (
   CONSTRAINT `health_ibfk_1` FOREIGN KEY (`hn`) REFERENCES `patient` (`hn`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table patient.health: ~0 rows (approximately)
+-- Dumping data for table patient.health: ~3 rows (approximately)
+REPLACE INTO `health` (`hn`, `temperature`, `pulse_rate`, `respiratory_rate`, `blood_pressure`, `weight`, `height`, `bmi`, `blood_group`, `u_disease`, `medication`, `past_surgeries`, `drug_allergy`) VALUES
+	('002135845', 36.5, 78, 18, '115/70', 52, 160, 20.31, 'A', 'ไม่มี', 'ไม่มีข้อมูล', 'ไม่เคย', 'ไม่มีประวัติการแพ้'),
+	('002354869', 38.2, 95, 22, '145/95', 75, 175, 24.49, 'O', 'ความดันโลหิตสูง', 'Amlodipine', 'ผ่าตัดไส้ติ่ง', 'Penicillin'),
+	('000055555', 37.0, 88, 20, '100/60', 58, 170, 20.07, 'B', 'ภูมิแพ้', 'Zyrtec', 'ไม่เคย', 'ไม่มีประวัติการแพ้');
 
 -- Dumping structure for table patient.hematology
 CREATE TABLE IF NOT EXISTS `hematology` (
@@ -154,7 +158,9 @@ CREATE TABLE IF NOT EXISTS `patient` (
   `patient_name` varchar(100) NOT NULL,
   `patient_lastname` varchar(100) NOT NULL,
   `gender` varchar(10) NOT NULL,
+  `age` tinyint(4) NOT NULL DEFAULT 0,
   `birthdate` date NOT NULL,
+  `lis` varchar(9) NOT NULL DEFAULT '',
   `phone` varchar(20) DEFAULT NULL,
   `type` varchar(20) NOT NULL,
   `address` varchar(50) DEFAULT NULL,
@@ -166,10 +172,10 @@ CREATE TABLE IF NOT EXISTS `patient` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Dumping data for table patient.patient: ~3 rows (approximately)
-REPLACE INTO `patient` (`hn`, `title`, `patient_name`, `patient_lastname`, `gender`, `birthdate`, `phone`, `type`, `address`, `religion`, `nationality`, `health_coverage`, `appointment`) VALUES
-	('000055555', 'นาย', 'พงศกร', 'นอนในคาบ', 'ชาย', '2004-09-04', '0812345678', 'OPD', NULL, NULL, NULL, NULL, NULL),
-	('002135845', 'นางสาว', 'มัฎศิญากรเกศญ์', 'พรหมจารีย์พินาศ', 'หญิง', '2000-12-22', '0953166378', 'IPD', '', NULL, '', NULL, NULL),
-	('002354869', 'นาย', 'ลำเทียน', 'จ้องผสมพันธ์', 'ชาย', '2000-01-03', '0848239712', 'OPD', NULL, NULL, NULL, NULL, NULL);
+REPLACE INTO `patient` (`hn`, `title`, `patient_name`, `patient_lastname`, `gender`, `age`, `birthdate`, `lis`, `phone`, `type`, `address`, `religion`, `nationality`, `health_coverage`, `appointment`) VALUES
+	('000055555', 'นาย', 'พงศกร', 'นอนในคาบ', 'ชาย', 21, '2004-09-04', '002123455', '0812345678', 'OPD', '123 ม.5 ต.ดอกคำใต้ จ.พะเยา', 'พุทธ', 'ไทย', 'บัตรทอง (UC)', NULL),
+	('002135845', 'นางสาว', 'มัฎศิญากรเกศญ์', 'พรหมจารีย์พินาศ', 'หญิง', 25, '2000-12-22', '002246580', '0953166378', 'IPD', '88/2 หมู่ 4 ต.สันโค้ง อ.ดอกคำใต้ จ.พะเยา', 'พุทธ', 'ไทย', 'บัตรทอง (UC)', NULL),
+	('002354869', 'นาย', 'ลำเทียน', 'จ้องผสมพันธ์', 'ชาย', 26, '2000-01-03', '002251286', '0848239712', 'OPD', '15/9 หมู่ 11 ต.ห้วยลาน อ.ดอกคำใต้ จ.พะเยา', 'พุทธ', 'ไทย', 'บัตรทอง (UC)', NULL);
 
 -- Dumping structure for table patient.report
 CREATE TABLE IF NOT EXISTS `report` (
@@ -197,16 +203,20 @@ CREATE TABLE IF NOT EXISTS `specimen` (
   PRIMARY KEY (`specimen_id`),
   KEY `order_id` (`order_id`),
   CONSTRAINT `specimen_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `order_request` (`order_id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table patient.specimen: ~0 rows (approximately)
+-- Dumping data for table patient.specimen: ~3 rows (approximately)
+REPLACE INTO `specimen` (`specimen_id`, `order_id`, `specimen_type`, `collection_time`, `specimen_status`) VALUES
+	(1, 1, '', '0000-00-00 00:00:00', ''),
+	(2, 2, '', '0000-00-00 00:00:00', ''),
+	(3, 3, '', '0000-00-00 00:00:00', '');
 
 -- Dumping structure for table patient.staff
 CREATE TABLE IF NOT EXISTS `staff` (
   `staff_id` varchar(20) NOT NULL,
   `title` varchar(20) NOT NULL,
-  `name` varchar(100) NOT NULL,
-  `lastname` varchar(100) NOT NULL,
+  `staff_name` varchar(100) NOT NULL,
+  `staff_lastname` varchar(100) NOT NULL,
   `department` varchar(100) DEFAULT NULL,
   `phone` varchar(20) DEFAULT NULL,
   `email` varchar(100) DEFAULT NULL,
@@ -214,7 +224,7 @@ CREATE TABLE IF NOT EXISTS `staff` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Dumping data for table patient.staff: ~3 rows (approximately)
-REPLACE INTO `staff` (`staff_id`, `title`, `name`, `lastname`, `department`, `phone`, `email`) VALUES
+REPLACE INTO `staff` (`staff_id`, `title`, `staff_name`, `staff_lastname`, `department`, `phone`, `email`) VALUES
 	('S001', 'ทนพ.', 'นิธินัย', 'เหินเวหา', 'Laboratory', '0898765432', 'nithinai@gmail.com'),
 	('S002', 'ทนพญ.', 'รรรรรร', 'ประจงจิต', 'Laboratory', '0933373535', 'rrrrrr@gmail.com'),
 	('S003', 'ทนพ.', 'สมศักดิ์', 'หวังกระแทกคาง', 'Laboratory', '0969696969', 'smashahhh@gmail.com');
@@ -239,9 +249,16 @@ CREATE TABLE IF NOT EXISTS `test_master` (
   `reference_range` varchar(100) DEFAULT NULL,
   `unit` varchar(20) DEFAULT NULL,
   PRIMARY KEY (`test_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table patient.test_master: ~0 rows (approximately)
+-- Dumping data for table patient.test_master: ~6 rows (approximately)
+REPLACE INTO `test_master` (`test_id`, `test_name`, `reference_range`, `unit`) VALUES
+	(1, 'WBC', '5000 - 10000', 'cumm'),
+	(2, 'Hemoglobin', '11 - 16', 'g/dl'),
+	(3, 'Hct_M', '40 - 54', '%'),
+	(4, 'Hct_F', '36 - 48', '%'),
+	(5, 'Neutrophil', '40 - 70', '%'),
+	(6, 'Lymphocyte', '20 - 45', '%');
 
 -- Dumping structure for table patient.test_result
 CREATE TABLE IF NOT EXISTS `test_result` (
@@ -256,9 +273,25 @@ CREATE TABLE IF NOT EXISTS `test_result` (
   KEY `test_id` (`test_id`),
   CONSTRAINT `test_result_ibfk_1` FOREIGN KEY (`specimen_id`) REFERENCES `specimen` (`specimen_id`),
   CONSTRAINT `test_result_ibfk_2` FOREIGN KEY (`test_id`) REFERENCES `test_master` (`test_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table patient.test_result: ~0 rows (approximately)
+-- Dumping data for table patient.test_result: ~15 rows (approximately)
+REPLACE INTO `test_result` (`result_id`, `specimen_id`, `result_value`, `test_id`, `abnormal_flag`, `analysis_time`) VALUES
+	(1, 1, '42', 4, 'N', '2026-02-10 22:31:27'),
+	(2, 1, '10', 2, 'L', '2026-02-10 22:32:42'),
+	(3, 1, '20', 6, 'N', '2026-02-10 22:32:51'),
+	(4, 1, '47', 5, 'N', '2026-02-10 22:33:00'),
+	(5, 1, '6650', 1, 'N', '2026-02-10 22:33:08'),
+	(6, 2, '49', 3, 'N', '2026-02-10 22:35:40'),
+	(7, 2, '12', 2, 'N', '2026-02-10 22:36:05'),
+	(8, 2, '34', 6, 'N', '2026-02-10 22:36:16'),
+	(9, 2, '75', 5, 'M', '2026-02-10 22:36:31'),
+	(10, 2, '8471', 1, 'N', '2026-02-10 22:36:47'),
+	(11, 3, '56', 3, 'M', '2026-02-10 22:37:05'),
+	(12, 3, '18', 2, 'H', '2026-02-10 22:37:21'),
+	(13, 3, '40', 6, 'N', '2026-02-10 22:37:29'),
+	(14, 3, '59', 5, 'M', '2026-02-10 22:37:37'),
+	(15, 3, '10283', 1, 'H', '2026-02-10 22:37:52');
 
 -- Dumping structure for table patient.user_account
 CREATE TABLE IF NOT EXISTS `user_account` (
