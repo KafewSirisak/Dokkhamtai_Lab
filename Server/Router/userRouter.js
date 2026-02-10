@@ -56,6 +56,19 @@ router.get('/main', (req, res) => {
     });
 });
 
+router.get('/order', (req, res) => {
+    const sql = `
+        SELECT staff.staff_id,staff.staff_name,staff.staff_lastname FROM staff 
+        inner join user_account ON staff.staff_id = user_account.staff_id
+        WHERE user_account.role = 'Department Head';
+    `;
+
+    pool.query(sql, (err, doctors) => {
+        if (err) throw err;
+        res.render('Lab_order', { doctors });
+    });
+});
+
 router.get('/report', (req, res) => res.render('Report'));
 router.get('/order', (req, res) => res.render('Lab_order'));
 router.get('/authen', (req, res) => res.render('Authen'));
