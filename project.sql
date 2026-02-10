@@ -139,9 +139,13 @@ CREATE TABLE IF NOT EXISTS `order_request` (
   PRIMARY KEY (`order_id`),
   KEY `hn` (`hn`),
   CONSTRAINT `order_request_ibfk_1` FOREIGN KEY (`hn`) REFERENCES `patient` (`hn`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table patient.order_request: ~0 rows (approximately)
+-- Dumping data for table patient.order_request: ~3 rows (approximately)
+REPLACE INTO `order_request` (`order_id`, `hn`, `order_datetime`, `priority`, `status`, `room`) VALUES
+	(1, '002135845', '0000-00-00 00:00:00', '', 'ตรวจแล้ว', ''),
+	(2, '000055555', '0000-00-00 00:00:00', '', 'กำลังตรวจ', ''),
+	(3, '002354869', '0000-00-00 00:00:00', '', 'รอตรวจ', '');
 
 -- Dumping structure for table patient.patient
 CREATE TABLE IF NOT EXISTS `patient` (
@@ -161,9 +165,11 @@ CREATE TABLE IF NOT EXISTS `patient` (
   PRIMARY KEY (`hn`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table patient.patient: ~0 rows (approximately)
+-- Dumping data for table patient.patient: ~3 rows (approximately)
 REPLACE INTO `patient` (`hn`, `title`, `patient_name`, `patient_lastname`, `gender`, `birthdate`, `phone`, `type`, `address`, `religion`, `nationality`, `health_coverage`, `appointment`) VALUES
-	('000055555', 'นาย', 'พงศกร', 'นอนในคาบ', 'ชาย', '2004-09-04', '0812345678', 'กำลังตรวจ', NULL, NULL, NULL, NULL, NULL);
+	('000055555', 'นาย', 'พงศกร', 'นอนในคาบ', 'ชาย', '2004-09-04', '0812345678', 'OPD', NULL, NULL, NULL, NULL, NULL),
+	('002135845', 'นางสาว', 'มัฎศิญากรเกศญ์', 'พรหมจารีย์พินาศ', 'หญิง', '2000-12-22', '0953166378', 'IPD', '', NULL, '', NULL, NULL),
+	('002354869', 'นาย', 'ลำเทียน', 'จ้องผสมพันธ์', 'ชาย', '2000-01-03', '0848239712', 'OPD', NULL, NULL, NULL, NULL, NULL);
 
 -- Dumping structure for table patient.report
 CREATE TABLE IF NOT EXISTS `report` (
