@@ -60,6 +60,24 @@ router.get('/report', (req, res) => res.render('Report'));
 router.get('/order', (req, res) => res.render('Lab_order'));
 router.get('/authen', (req, res) => res.render('Authen'));
 router.get('/doctor', (req, res) => res.render('doctor_profile'));
-router.get('/patient', (req, res) => res.render('patient_profile'));
+
+router.get('/patient/:hn', (req, res) => {
+    const hn = req.params.hn;
+    
+    const query = "SELECT * FROM patient WHERE hn = ?";
+    
+    pool.query(query, [hn], (err, results) => {
+        if (err) {
+            console.error(err);
+            return res.status(500).send("Server Error");
+        }
+        
+        if (results.length > 0) {
+            res.render('patient_profile', { p: results[0] }); 
+        } else {
+            res.send("ไม่พบข้อมูลคนไข้คนนี้จ้ะ");
+        }
+    });
+});
 
 module.exports = router;
