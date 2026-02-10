@@ -8,19 +8,11 @@
 <body>
   <div class="app-container">
 
-    <!-- Header -->
-    <!-- <header class="header">
-      <div class="logo">DOKKAMTHAI HOSPITAL</div>
-      <div class="header-right">
-        <button class="close-btn">✕</button>
-      </div>
-    </header> -->
 
-    <!-- Patient Info -->
     <section class="card patient-info">
       <div class="info-grid">
-        <div><strong>HN:</strong> 00005555</div>
-        <div><strong>ผู้รับการตรวจ:</strong> น.ส. สิริวรรณ อำพร</div>
+        <div><strong>HN:</strong> <%= p.hn %></div>
+        <div><strong>ผู้รับการตรวจ:</strong> <%= p.title %><%= p.patient_name %> <%= p.patient_lastname %></div>
         <div><strong>แพทย์ผู้สั่ง:</strong> น.พ. พงศ์ศิริ วงศ์พัง</div>
         <div><strong>วันที่:</strong> 31/12/68 11:35</div>
         <div><strong>ห้อง Lab:</strong> OPD-01-LAB-รวม</div>

@@ -26,24 +26,13 @@
                 <i class="fas fa-file-medical-alt"></i> <span>ใบสั่ง Lab</span>
             </a>
             <!-- <a href="#" title="รับ Lab"><i class="fas fa-vial"></i> <span>รับ Lab</span></a> -->
-            <a href="javascript:void(0)" onclick="openReportModal()" title="รายงาน Lab">
+            <!-- <a href="javascript:void(0)" onclick="openReportModal()" title="รายงาน Lab">
                 <i class="fas fa-clipboard-list"></i> <span>รายงาน Lab</span>
-            </a>
+            </a> -->
             <!-- <a href="#" class="active"><i class="fas fa-file-medical"></i> <span>ใบ Lab (รายการ)</span></a> -->
             <!-- <a href="#" title="เครื่องมือ"><i class="fas fa-tools"></i> <span>เครื่องมือ</span></a> -->
         </nav>
 
-        <div id="reportModal" class="modal-overlay">
-            <div class="modal" id="report_modal">
-                <div class="modal-header" id="report_header">
-                    <h2><i class="fas fa-clipboard-check"></i> รายงานและผลตรวจทางห้องปฏิบัติการ</h2>
-                    <button class="close-btn" onclick="closeReportModal()">×</button>
-                </div>
-                <div class="modal-body" id="report_body">
-                    <iframe src="/report" id="toReport"></iframe>
-                </div>
-            </div>
-        </div>
         
         <div id="labOrderModal" class="modal-overlay">
             <div class="modal">
@@ -110,7 +99,8 @@
                         <th class="t_center">อายุ</th>
                         <th class="t_center">สถานะ</th> 
                         <th class="t_center">ประเภทผู้ป่วย</th> 
-                        <th></th>
+                        <th class="t_center">ดูข้อมูลผู้ป่วย</th>
+                        <th class="t_center">รายงาน Lab</th>
                     </tr>
                 </thead>
                 
@@ -136,6 +126,11 @@
                         <td>
                             <button class="btn-view-icon" onclick="window.open('/patient/<%= p.hn %>', '_blank')">
                                 <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn-report-icon" onclick="openReportModal('<%= p.hn %>')" title="รายงาน Lab">
+                                <i class="fas fa-clipboard-list"></i>
                             </button>
                         </td>
                     </tr>
@@ -194,7 +189,19 @@
             </div>
         </div>
     </div>
-
+    
+    <div id="reportModal" class="modal-overlay">
+        <div class="modal" id="report_modal">
+            <div class="modal-header" id="report_header">
+                <h2><i class="fas fa-clipboard-check"></i> รายงานและผลตรวจทางห้องปฏิบัติการ</h2>
+                <button class="close-btn" onclick="closeReportModal()">×</button>
+            </div>
+            <div class="modal-body" id="report_body">
+                <iframe src="/report" id="toReport"></iframe>
+            </div>
+        </div>
+    </div>  
+    
     <script src="/JS/script.js"></script>
 
 </body>

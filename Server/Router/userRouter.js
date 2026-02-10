@@ -56,14 +56,8 @@ router.get('/main', (req, res) => {
     });
 });
 
-router.get('/report', (req, res) => res.render('Report'));
-router.get('/order', (req, res) => res.render('Lab_order'));
-router.get('/authen', (req, res) => res.render('Authen'));
-router.get('/doctor', (req, res) => res.render('doctor_profile'));
-
-router.get('/patient/:hn', (req, res) => {
+router.get('/report/:hn', (req, res) => {
     const hn = req.params.hn;
-    
     const query = "SELECT * FROM patient WHERE hn = ?";
     
     pool.query(query, [hn], (err, results) => {
@@ -73,11 +67,51 @@ router.get('/patient/:hn', (req, res) => {
         }
         
         if (results.length > 0) {
-            res.render('patient_profile', { p: results[0] }); 
+            res.render('Report', { p: results[0] }); 
         } else {
-            res.send("ไม่พบข้อมูลคนไข้คนนี้จ้ะ");
+            res.send("ไม่พบข้อมูลคนไข้คนนี้สำหรับรายงาน");
         }
     });
 });
+
+router.get('/patient/:hn', (req, res) => {
+    const hn = req.params.hn;
+    
+    const query = `
+        SELECT p.*, h.*, 
+        DATE_FORMAT(p.birthdate, '%d') as day,
+        DATE_FORMAT(p.birthdate, '%m') as month,
+        (DATE_FORMAT(p.birthdate, '%Y') + 543) as year
+        FROM patient p
+        LEFT JOIN health h ON p.hn = h.hn 
+        WHERE p.hn = ?`;
+    
+    pool.query(query, [hn], (err, results) => {
+        if (err) {
+            console.error("เกิดข้อผิดพลาดในการดึงข้อมูล:", err);
+            return res.status(500).send("Server Error");
+        }
+        
+        if (results.length > 0) {
+            const p = results[0];
+            
+            const monthsTH = [
+                "", "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+                "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+            ];
+            
+            p.birthdate = `${parseInt(p.day)} ${monthsTH[parseInt(p.month)]} ${p.year}`;
+            
+            res.render('patient_profile', { p: p }); 
+        } else {
+            res.send("ไม่พบข้อมูลคนไข้คนนี้ในระบบ");
+        }
+    });
+});
+
+router.get('/order', (req, res) => res.render('Lab_order'));
+router.get('/authen', (req, res) => res.render('Authen'));
+router.get('/doctor', (req, res) => res.render('doctor_profile'));
+
 
 module.exports = router;

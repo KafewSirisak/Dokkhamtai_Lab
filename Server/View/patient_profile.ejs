@@ -26,7 +26,7 @@
           <div>
             <h2><%= p.title %><%= p.patient_name %> <%= p.patient_lastname %></h2>
             <p>HN: <%= p.hn %> | อายุ: <%= p.age %> ปี</p>
-            <p class="patient_dob">ว/ด/ป เกิด: <%= p.birthdate %></p>
+            <p class="patient_dob">วัน/เดือน/ปี เกิด: <%= p.birthdate %></p>
             <p class="badge">แพทย์ผู้รับผิดชอบ: นพ. ศิริศักดิ์</p>
           </div>
         </div>
@@ -49,16 +49,16 @@
         <div class="vital-signs-section">
           <h3>สัญญาณชีพและข้อมูลร่างกาย</h3>
           <div class="vital-grid">
-            <div class="vital-item"><strong>T:</strong> 36.6 °C</div>
-            <div class="vital-item"><strong>P:</strong> 72 bpm</div>
-            <div class="vital-item"><strong>R:</strong> 18 tpm</div>
-            <div class="vital-item"><strong>B.P.:</strong> 118/75 mmHg</div>
+            <div class="vital-item"><strong>T:</strong> <%= p.temperature %> °C</div>
+            <div class="vital-item"><strong>P:</strong> <%= p.pulse_rate %> bpm</div>
+            <div class="vital-item"><strong>R:</strong> <%= p.respiratory_rate %> tpm</div>
+            <div class="vital-item"><strong>B.P.:</strong> <%= p.blood_pressure %> mmHg</div>
           </div>
           <div class="vital-grid" style="margin-top: 10px">
-            <div class="vital-item"><strong>น้ำหนัก:</strong> 65 Kg</div>
-            <div class="vital-item"><strong>ส่วนสูง:</strong> 175 cm</div>
-            <div class="vital-item"><strong>BMI:</strong> 21.2</div>
-            <div class="vital-item"><strong>หมู่เลือด:</strong> B</div>
+            <div class="vital-item"><strong>น้ำหนัก:</strong> <%= p.weight %> Kg</div>
+            <div class="vital-item"><strong>ส่วนสูง:</strong> <%= p.height %> cm</div>
+            <div class="vital-item"><strong>BMI:</strong> <%= p.bmi %></div>
+            <div class="vital-item"><strong>หมู่เลือด:</strong> <%= p.blood_group %></div>
           </div>
         </div>
 
@@ -66,17 +66,17 @@
           <h3>ประวัติสุขภาพพื้นฐาน</h3>
           <div class="info-grid">
             <div class="info-item">
-              <label>โรคประจำตัว</label><span>ไม่มี</span>
+              <label>โรคประจำตัว</label><span><%= p.u_disease %></span>
             </div>
             <div class="info-item">
-              <label>ยาประจำตัว</label><span>ไม่มีข้อมูล</span>
+              <label>ยาประจำตัว</label><span><%= p.medication %></span>
             </div>
             <div class="info-item">
-              <label>ประวัติการผ่าตัด</label><span>ไม่เคย</span>
+              <label>ประวัติการผ่าตัด</label><span><%= p.past_surgeries %></span>
             </div>
             <div class="info-item">
               <label>ประวัติแพ้ยา</label
-              ><span id="allergy">ไม่มีประวัติการแพ้</span>
+              ><span id="allergy"><%= p.drug_allergy %></span>
             </div>
           </div>
         </div>

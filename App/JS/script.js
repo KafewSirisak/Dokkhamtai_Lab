@@ -137,3 +137,13 @@ setInterval(updateClock, 1000);
 
 // เรียกใช้ครั้งแรกทันทีที่โหลดหน้าจอ
 updateClock();
+
+// แก้ไขฟังก์ชันเดิมให้รับค่า hn จ้ะ
+function openReportModal(hn) {
+    const reportIframe = document.getElementById('toReport');
+    if (reportIframe && hn) {
+        // เปลี่ยน src ของ iframe ให้ไปที่ route ใหม่ที่เราสร้างไว้จ้ะ
+        reportIframe.src = `/report/${hn}`;
+    }
+    document.getElementById('reportModal').style.display = 'flex';
+}
