@@ -58,8 +58,22 @@ router.get('/main', (req, res) => {
 
 router.get('/report/:hn', (req, res) => {
     const hn = req.params.hn;
-    const query = "SELECT * FROM patient WHERE hn = ?";
     
+    const query = `
+        SELECT 
+            p.*,
+            o.order_datetime,
+            s.specimen_type,
+            tr.test_id,
+            tr.result_value,
+            tr.abnormal_flag
+        FROM patient p
+        LEFT JOIN order_request o ON p.hn = o.hn
+        LEFT JOIN specimen s ON o.order_id = s.order_id
+        LEFT JOIN test_result tr ON s.specimen_id = tr.specimen_id
+        WHERE p.hn = ?
+    `;
+
     pool.query(query, [hn], (err, results) => {
         if (err) {
             console.error(err);
@@ -67,10 +81,68 @@ router.get('/report/:hn', (req, res) => {
         }
         
         if (results.length > 0) {
-            res.render('Report', { p: results[0] }); 
+            const labResults = {};
+            results.forEach(row => {
+                if (row.test_id) {
+                    labResults[row.test_id] = {
+                        val: row.result_value,
+                        flag: row.abnormal_flag
+                    };
+                }
+            });
+            res.render('Report', { p: results[0], lab: labResults }); 
         } else {
-            res.send("ไม่พบข้อมูลคนไข้คนนี้สำหรับรายงาน");
+            res.send("ไม่พบข้อมูลคนไข้คนนี้จ้ะ");
         }
+    });
+});
+
+router.post('/save-lab', (req, res) => {
+
+    const { hn, results } = req.body;
+    const getGenderSql = "SELECT gender FROM patient WHERE hn = ?";
+
+    pool.query(getGenderSql, [hn], (err, genderResult) => {
+        if (err || genderResult.length === 0) {
+            return res.status(500).json({ error: "ไม่พบข้อมูลเพศของคนไข้" });
+        }
+
+        const gender = genderResult[0].gender;
+        let queries = [];
+
+        Object.keys(results).forEach(testId => {
+            const val = parseFloat(results[testId]);
+            let flag = 'N';
+
+            if (testId == '1') { // WBC 5,000-10,000
+                if (val < 5000) flag = 'L'; else if (val > 10000) flag = 'H';
+            } else if (testId == '2') { // Hb 11-16
+                if (val < 11) flag = 'L'; else if (val > 16) flag = 'H';
+            }else if (testId == '3' || testId == '4') { 
+                if (gender === 'ชาย') {// Hct_M 40-54
+                    if (val < 40) flag = 'L'; else if (val > 54) flag = 'H';
+                } else {// Hct_F 36-48
+                    if (val < 36) flag = 'L'; else if (val > 48) flag = 'H';
+                }
+            } else if (testId == '5') { // Neu 40-70
+                if (val < 40) flag = 'L'; else if (val > 70) flag = 'H';
+            } else if (testId == '6') { // Lym 20-45
+                if (val < 20) flag = 'L'; else if (val > 45) flag = 'H';
+            }
+
+            queries.push(new Promise((resolve, reject) => {
+                const updateSql = `
+                    UPDATE test_result tr
+                    JOIN specimen s ON tr.specimen_id = s.specimen_id
+                    SET tr.result_value = ?, tr.abnormal_flag = ?
+                    WHERE s.hn = ? AND tr.test_id = ?`;
+                pool.query(updateSql, [val, flag, hn, testId], (err) => err ? reject(err) : resolve());
+            }));
+        });
+
+        Promise.all(queries)
+            .then(() => res.json({ success: true }))
+            .catch(err => res.status(500).json({ error: err.message }));
     });
 });
 
@@ -109,7 +181,20 @@ router.get('/patient/:hn', (req, res) => {
     });
 });
 
-router.get('/order', (req, res) => res.render('Lab_order'));
+router.get('/order', (req, res) => {
+    const sql = "SELECT staff_id, staff_name, staff_lastname FROM staff";
+
+    pool.query(sql, (err, doctors) => {
+        if (err) {
+            console.log(err);
+            return res.send("โหลดข้อมูลแพทย์ไม่ได้");
+        }
+
+        res.render('Lab_order', { doctors });
+    });
+});
+
+
 router.get('/authen', (req, res) => res.render('Authen'));
 router.get('/doctor', (req, res) => res.render('doctor_profile'));
 
