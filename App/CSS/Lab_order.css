@@ -203,3 +203,38 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+.form-control {
+    width: 100%;
+    height: 48px;                 /* ← สำคัญ */
+    padding: 10px 14px;
+    font-size: 16px;
+    font-family: 'Kanit', sans-serif;
+
+    border: 1.5px solid #d9e2ef;
+    border-radius: 12px;          /* ← โค้งเหมือน HN */
+    background-color: #fff;
+
+    outline: none;
+    box-sizing: border-box;
+}
+
+select.form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    padding-right: 42px; /* เผื่อที่ให้ลูกศร */
+}
+
+select.form-control {
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%2399a' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 18px;
+}
+
+.form-control:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+}

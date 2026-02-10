@@ -5,7 +5,7 @@
   <title>Lab Order</title>
   <link rel="stylesheet" href="/CSS/Lab_order.css" />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="/JS/script.js"></script>
+  <script src="/JS/Lab_order.js"></script>
 </head>
 <body>
 
@@ -24,19 +24,37 @@
         <div class="form-row">
           <div class="form-group">
             <label>หมายเลข HN</label>
-            <input type="text" value="00005555" />
+            <input type="text" name="hn" class="form-control" value="00005555">
           </div>
           <div class="form-group">
             <label>เลือกห้อง Lab</label>
-            <input type="text" />
+              <select name="lab_room" class="form-control">
+                  <option value="">-- เลือกห้อง Lab --</option>
+                  <option value="Chemistry">Chemistry Lab</option>
+                  <option value="Hematology">Hematology Lab</option>
+              </select>
           </div>
           <div class="form-group">
             <label>แพทย์ผู้สั่ง</label>
-            <input type="text" />
+              <select name="doctor_id" class="form-control" required>
+                  <option value="">-- เลือกแพทย์ --</option>
+                  <% doctors.forEach(doc => { %>
+                      <option value="<%= doc.staff_id %>">
+                          <%= doc.staff_name %> <%= doc.staff_lastname %>
+                      </option>
+                  <% }) %>
+              </select>
           </div>
           <div class="form-group">
             <label>ความเร่งด่วน</label>
-            <input type="text" />
+              <select name="triage_level" class="form-control" required>
+                  <option value="">-- เลือกระดับความเร่งด่วน --</option>
+                  <option value="RED">🔴 Emergency (วิกฤต)</option>
+                  <option value="PINK">💗 Very Urgent (ฉุกเฉินหนัก)</option>
+                  <option value="YELLOW">🟡 Urgent (เร่งด่วน)</option>
+                  <option value="GREEN">🟢 Non-Urgent (ไม่เร่งด่วน)</option>
+                  <option value="WHITE">⚪ Common (ทั่วไป)</option>
+              </select>
           </div>
         </div>
 
@@ -44,49 +62,49 @@
           <div class="section">
             <h3>Chemistry</h3>
             <div class="checkbox-list">
-              <label><input type="checkbox"> FBS</label>
-              <label><input type="checkbox"> BS</label>
-              <label><input type="checkbox"> BUN</label>
-              <label><input type="checkbox"> DTX</label>
-              <label><input type="checkbox"> Creatinine + eGFR</label>
-              <label><input type="checkbox"> Uric Acid</label>
-              <label><input type="checkbox"> HbA1C</label>
-              <label><input type="checkbox"> Lipid Profile</label>
-              <label><input type="checkbox"> Cholesterol</label>
-              <label><input type="checkbox"> Triglyceride</label>
-              <label><input type="checkbox"> HDL</label>
-              <label><input type="checkbox"> LDL</label>
+              <label><input type="checkbox" class="lab-checkbox"> FBS</label>
+              <label><input type="checkbox" class="lab-checkbox"> BS</label>
+              <label><input type="checkbox" class="lab-checkbox"> BUN</label>
+              <label><input type="checkbox" class="lab-checkbox"> DTX</label>
+              <label><input type="checkbox" class="lab-checkbox"> Creatinine + eGFR</label>
+              <label><input type="checkbox" class="lab-checkbox"> Uric Acid</label>
+              <label><input type="checkbox" class="lab-checkbox"> HbA1C</label>
+              <label><input type="checkbox" class="lab-checkbox"> Lipid Profile</label>
+              <label><input type="checkbox" class="lab-checkbox"> Cholesterol</label>
+              <label><input type="checkbox" class="lab-checkbox"> Triglyceride</label>
+              <label><input type="checkbox" class="lab-checkbox"> HDL</label>
+              <label><input type="checkbox" class="lab-checkbox"> LDL</label>
             </div>
           </div>
 
           <div class="section">
             <h3>Hematology</h3>
             <div class="checkbox-list">
-              <label><input type="checkbox"> CBC</label>
-              <label><input type="checkbox"> Hct</label>
-              <label><input type="checkbox"> ESR</label>
-              <label><input type="checkbox"> DCIP</label>
-              <label><input type="checkbox"> OF</label>
-              <label><input type="checkbox"> G-6-PD</label>
-              <label><input type="checkbox"> Microfilaria</label>
-              <label><input type="checkbox"> Malaria film (MP)</label>
-              <label><input type="checkbox"> Reticulocyte count</label>
+              <label><input type="checkbox" class="lab-checkbox"> CBC</label>
+              <label><input type="checkbox" class="lab-checkbox"> Hct</label>
+              <label><input type="checkbox" class="lab-checkbox"> ESR</label>
+              <label><input type="checkbox" class="lab-checkbox"> DCIP</label>
+              <label><input type="checkbox" class="lab-checkbox"> OF</label>
+              <label><input type="checkbox" class="lab-checkbox"> G-6-PD</label>
+              <label><input type="checkbox" class="lab-checkbox"> Microfilaria</label>
+              <label><input type="checkbox" class="lab-checkbox"> Malaria film (MP)</label>
+              <label><input type="checkbox" class="lab-checkbox"> Reticulocyte count</label>
             </div>
           </div>
 
           <div class="section">
             <h3>Immunology</h3>
             <div class="checkbox-list">
-              <label><input type="checkbox"> Scrub Typhus</label>
-              <label><input type="checkbox"> Sputum C/S</label>
-              <label><input type="checkbox"> Urine C/S</label>
-              <label><input type="checkbox"> Pus C/S</label>
-              <label><input type="checkbox"> CSF C/S</label>
-              <label><input type="checkbox"> Stool C/S</label>
-              <label><input type="checkbox"> Pleural C/S</label>
-              <label><input type="checkbox"> Synovial C/S</label>
-              <label><input type="checkbox"> Ascitic C/S</label>
-              <label><input type="checkbox"> Hemo Automate</label>
+              <label><input type="checkbox" class="lab-checkbox"> Scrub Typhus</label>
+              <label><input type="checkbox" class="lab-checkbox"> Sputum C/S</label>
+              <label><input type="checkbox" class="lab-checkbox">> Urine C/S</label>
+              <label><input type="checkbox" class="lab-checkbox"> Pus C/S</label>
+              <label><input type="checkbox" class="lab-checkbox"> CSF C/S</label>
+              <label><input type="checkbox" class="lab-checkbox"> Stool C/S</label>
+              <label><input type="checkbox" class="lab-checkbox"> Pleural C/S</label>
+              <label><input type="checkbox" class="lab-checkbox"> Synovial C/S</label>
+              <label><input type="checkbox" class="lab-checkbox"> Ascitic C/S</label>
+              <label><input type="checkbox" class="lab-checkbox"> Hemo Automate</label>
             </div>
           </div>
         </div>
@@ -94,9 +112,8 @@
 
       <div class="modal-footer">
         <div class="footer-left">
-            <button id="btnSelectAll" class="btn-success">เลือกทั้งหมด</button>
-            <!-- <button id="btnClearSelected" class="btn-warning">ยกเลิกรายการ</button> -->
-            <button id="btnClearAll" class="btn-danger">ยกเลิกทั้งหมด</button>
+            <button type="button" id="selectAll">เลือกทั้งหมด</button>
+            <button type="button" id="clearAll">ยกเลิกทั้งหมด</button>
         </div>
 
         <div class="print-group">

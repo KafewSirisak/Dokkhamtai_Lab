@@ -103,12 +103,13 @@
                         <th class="t_center">รายงาน Lab</th>
                     </tr>
                 </thead>
+
                 
                 <% patient.forEach((p, index) => { %>
                     <tr>
                         <td class="t_center"><%= index + 1 %></td>
                         <td><%= '30/12/68 - 17:55' || p.order_datetime %></td>
-                        <td><%= p.patient_name %> <%= p.patient_lastname %></td>
+                        <td><%= p.title %> <%= p.patient_name %> <%= p.patient_lastname %></td>
                         <td><%= p.hn %></td>
                         <td><%= p.lis %></td> <td class="t_center"><%= p.age %></td>
                         <td class="t_center">

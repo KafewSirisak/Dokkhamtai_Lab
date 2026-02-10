@@ -17,9 +17,9 @@
             <h2>DOKKAMTAI HOSPITAL</h2>
             <p>Medical Laboratory Information System</p>
         </div>
-        <% if (typeof registerStatus !== 'undefined' && registerStatus) { %>
+        <% if (typeof msg !== 'undefined') { %>
             <div class="login-error">
-                <%= registerStatus %>
+                <%= msg %>
             </div>
         <% } %>
         <form id="login-form" action="/login" method="post">
