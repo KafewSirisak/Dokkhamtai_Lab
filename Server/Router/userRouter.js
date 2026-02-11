@@ -62,9 +62,9 @@ router.get('/main', (req, res) => {
 
 router.post('/order', (req, res) => {
   const { hn, lab_room, orderer_id, priority, lab_test_ids} = req.body;
-    console.log(req.body);
+  console.log(req.body);
   const orderSql = `
-    INSERT INTO order_request (hn, lab_room, orderer_id, priority)
+  INSERT INTO order_request (hn, lab_room, orderer_id, priority)
     VALUES (?, ?, ?, ?)
   `;
 
@@ -81,13 +81,16 @@ router.post('/order', (req, res) => {
       orderId,
       parseInt(id) 
     ]);
-
+    
+    const status = 'รอตรวจ';
     const sql = `
-      INSERT INTO lab_test_list (order_id, lab_test_id)
-      VALUES ?
+    INSERT INTO order_request
+    (hn, lab_room, orderer_id, priority, status)
+    VALUES (?, ?, ?, ?, ?)
     `;
 
-    pool.query(sql, [values], err => {
+
+    pool.query(sql, [hn, lab_room, orderer_id, priority, status], (err, result) => {
       if (err) throw err;
       res.redirect('/success');
     })
@@ -133,65 +136,41 @@ router.get('/report/:hn', (req, res) => {
 
 router.get('/order', (req, res) => {
 
-  const hn = req.query.hn;
-  const sqlChem = `
-    SELECT chem_test_id AS id, chem_test_type AS name
-    FROM chemistry
-  `;
+    const hn = req.query.hn;
 
-  const sqlHema = `
-    SELECT hema_test_id AS id, hema_test_type AS name
-    FROM hematology
-  `;
+    const sql = `
+        SELECT 
+            lab_test_id AS id,
+            category,
+            type AS name
+        FROM lab_test
+        ORDER BY category, type
+    `;
 
-  const sqlImmu = `
-    SELECT immu_test_id AS id, immu_test_type AS name
-    FROM immunology
-  `;
+    const sqlDoctors = `
+        SELECT s.staff_id, s.staff_name, s.staff_lastname
+        FROM staff s
+        INNER JOIN user_account u ON s.staff_id = u.staff_id
+        WHERE u.role = 'Department Head'
+    `;
 
-  const sqlDoctors = `
-    SELECT s.staff_id, s.staff_name, s.staff_lastname
-    FROM staff s
-    INNER JOIN user_account u ON s.staff_id = u.staff_id
-    WHERE u.role = 'Department Head'
-  `;
-
-  pool.query(sqlChem, (err, chemistry) => {
-    if (err) {
-      console.error(err);
-      return res.send("เกิดข้อผิดพลาดในการบันทึกข้อมูล");
-    }
-
-    pool.query(sqlHema, (err, hematology) => {
-      if (err) {
-        console.error(err);
-        return res.send("เกิดข้อผิดพลาดในการบันทึกข้อมูล");
-      }
-
-      pool.query(sqlImmu, (err, immunology) => {
-        if (err) {
-          console.error(err);
-          return res.send("เกิดข้อผิดพลาดในการบันทึกข้อมูล");
-        }
+    const sqlLab = `SELECT * FROM lab_test`;
+    
+    pool.query(sql, (err, lab_tests) => {
+        if (err) return res.send("error lab_test");
 
         pool.query(sqlDoctors, (err, doctors) => {
-          if (err) {
-            console.error(err);
-            return res.send("เกิดข้อผิดพลาดในการบันทึกข้อมูล");
-          }
+            if (err) return res.send("error doctors");
 
-          res.render('Lab_order', {
-            chemistry,
-            hematology,
-            immunology,
-            doctors,
-            hn
-          });
+            res.render('Lab_order', {
+                lab_tests,
+                doctors,
+                hn
+            });
         });
-      });
     });
-  });
 });
+
 
 router.post('/save-lab', (req, res) => {
     console.log("BODY =", req.body);
@@ -298,6 +277,10 @@ router.get('/patient/:hn', (req, res) => {
             res.send("ไม่พบข้อมูลคนไข้คนนี้ในระบบ");
         }
     });
+});
+
+router.get('/success', (req, res) => {
+    res.send('บันทึกใบสั่ง Lab สำเร็จ');
 });
 
 router.get('/doctor', (req, res) => res.render('doctor_profile'));

@@ -69,16 +69,23 @@ function hideAccessDenied() {
 
 // ฟังก์ชันเปิดใบสั่ง Lab แบบเช็กสิทธิ
 function openLabOrderModal() {
-    const isAuthorized = true; // กำหนดสิทธิ
-    if (isAuthorized) {
-        document.getElementById('labOrderModal').style.display = 'flex';
-    } else {
-        showAccessDenied(); // เรียกใช้ระบบเตือนของเพื่อนจ้ะ
-    }
+
+    const input = document.getElementById("hn-input");
+    if (input) hn = input.value;
+
+
+    document.querySelector('#labOrderModal iframe').src = "/order?hn=" + hn;
+    document.getElementById('labOrderModal').style.display = 'flex';
 }
 
+
 // ฟังก์ชันสำหรับเปิด-ปิด Modal รายงาน Lab
-function openReportModal() {
+function openReportModal(hn) {
+    console.log("open report:", hn);
+
+    const iframe = document.getElementById("toReport");
+    iframe.src = "/report/" + hn;
+
     document.getElementById('reportModal').style.display = 'flex';
 }
 

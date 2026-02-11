@@ -78,14 +78,11 @@
                 <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="1012"> LDL</label> -->
               <h3>Chemistry</h3>
               <div class="checkbox-list">
-                <% if (chemistry && chemistry.length) { %>
-                  <% chemistry.forEach(test => { %>
+                <% const chem = lab_tests.filter(t => t.category === 'Chemistry'); %>
+                <% if (chem.length) { %>
+                  <% chem.forEach(test => { %>
                     <label>
-                      <input
-                        type="checkbox"
-                        name="lab_test_ids[]"
-                        value="<%= test.id %>"
-                      >
+                      <input type="checkbox" name="lab_test_ids[]" value="<%= test.id %>">
                       <%= test.name %>
                     </label>
                   <% }) %>
@@ -109,14 +106,11 @@
                 <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="2009"> Reticulocyte count</label> -->
               <h3>Hematology</h3>
               <div class="checkbox-list">
-                <% if (hematology && hematology.length) { %>
-                  <% hematology.forEach(test => { %>
+                <% const hema = lab_tests.filter(t => t.category === 'Hematology'); %>
+                <% if (hema.length) { %>
+                  <% hema.forEach(test => { %>
                     <label>
-                      <input
-                        type="checkbox"
-                        name="lab_test_ids[]"
-                        value="<%= test.id %>"
-                      >
+                      <input type="checkbox" name="lab_test_ids[]" value="<%= test.id %>">
                       <%= test.name %>
                     </label>
                   <% }) %>
@@ -141,14 +135,11 @@
                 <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="3010"> Hemo Automate</label> -->
               <h3>Immunology</h3>
               <div class="checkbox-list">
-                <% if (immunology && immunology.length) { %>
-                  <% immunology.forEach(test => { %>
+                <% const immu = lab_tests.filter(t => t.category === 'Immunology'); %>
+                <% if (immu.length) { %>
+                  <% immu.forEach(test => { %>
                     <label>
-                      <input
-                        type="checkbox"
-                        name="lab_test_ids[]"
-                        value="<%= test.id %>"
-                      >
+                      <input type="checkbox" name="lab_test_ids[]" value="<%= test.id %>">
                       <%= test.name %>
                     </label>
                   <% }) %>
@@ -156,23 +147,22 @@
                   <p>ไม่มีรายการ Immunology</p>
                 <% } %>
               </div>
-            </div>
           </div>
             
+          </div>
       
-        <div class="modal-footer">
-          <div class="footer-left">
-              <button type="button" id="selectAll">เลือกทั้งหมด</button>
-              <button type="button" id="clearAll">ยกเลิกทั้งหมด</button>
+          <div class="modal-footer">
+            <div class="footer-left">
+                <button type="button" id="selectAll">เลือกทั้งหมด</button>
+                <button type="button" id="clearAll">ยกเลิกทั้งหมด</button>
+            </div>
+            <div class="print-group">
+                <!-- <label><input type="radio" name="printType" checked> พิมพ์ใบสั่ง</label>
+                <label><input type="radio" name="printType"> พิมพ์ใบสั่ง Lab 2</label> -->
+                <button type="submit" class="btn-primary">พิมพ์</button>
+            </div>
           </div>
-          <div class="print-group">
-              <!-- <label><input type="radio" name="printType" checked> พิมพ์ใบสั่ง</label>
-              <label><input type="radio" name="printType"> พิมพ์ใบสั่ง Lab 2</label> -->
-              <button type="submit" class="btn-primary">พิมพ์</button>
-          </div>
-        </div>
       </div>
-    </div>
   </form>
 </body>
 </html>
