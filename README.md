@@ -51,7 +51,8 @@ npm run dev
 ```
 2.เข้าใช้งานผ่าน Browser ที่ URL: http://localhost:3000
 ## 6.คู่มือการใช้งานเว็ปไซต์
-[Guidebook PDF](คู่มือ.pdf)
+[Guidebook PDF](Guidebook.pdf)
+
 
 
 
