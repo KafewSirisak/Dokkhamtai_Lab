@@ -2,7 +2,7 @@
 -- Host:                         127.0.0.1
 -- Server version:               10.4.32-MariaDB - mariadb.org binary distribution
 -- Server OS:                    Win64
--- HeidiSQL Version:             12.15.0.7171
+-- HeidiSQL Version:             12.14.0.7165
 -- --------------------------------------------------------
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
@@ -32,28 +32,6 @@ CREATE TABLE IF NOT EXISTS `access_log` (
 
 -- Dumping data for table patient.access_log: ~0 rows (approximately)
 
--- Dumping structure for table patient.chemistry
-CREATE TABLE IF NOT EXISTS `chemistry` (
-  `chem_test_id` int(11) NOT NULL AUTO_INCREMENT,
-  `chem_test_type` varchar(50) NOT NULL DEFAULT '',
-  PRIMARY KEY (`chem_test_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1013 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- Dumping data for table patient.chemistry: ~12 rows (approximately)
-REPLACE INTO `chemistry` (`chem_test_id`, `chem_test_type`) VALUES
-	(1001, 'FBS'),
-	(1002, 'BS'),
-	(1003, 'BUN'),
-	(1004, 'DTX'),
-	(1005, 'Creatinine + eGFR'),
-	(1006, 'Uric Acid'),
-	(1007, 'HbA1c'),
-	(1008, 'Lipid Profile'),
-	(1009, 'Cholesterol'),
-	(1010, 'Triglyceride'),
-	(1011, 'HDL'),
-	(1012, 'LDL');
-
 -- Dumping structure for table patient.health
 CREATE TABLE IF NOT EXISTS `health` (
   `hn` varchar(9) NOT NULL,
@@ -79,55 +57,56 @@ REPLACE INTO `health` (`hn`, `temperature`, `pulse_rate`, `respiratory_rate`, `b
 	('002354869', 38.2, 95, 22, '145/95', 75, 175, 24.49, 'O', 'ความดันโลหิตสูง', 'Amlodipine', 'ผ่าตัดไส้ติ่ง', 'Penicillin'),
 	('000055555', 37.0, 88, 20, '100/60', 58, 170, 20.07, 'B', 'ภูมิแพ้', 'Zyrtec', 'ไม่เคย', 'ไม่มีประวัติการแพ้');
 
--- Dumping structure for table patient.hematology
-CREATE TABLE IF NOT EXISTS `hematology` (
-  `hema_test_id` int(11) NOT NULL AUTO_INCREMENT,
-  `hema_test_type` varchar(50) NOT NULL DEFAULT '',
-  PRIMARY KEY (`hema_test_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2010 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- Dumping data for table patient.hematology: ~9 rows (approximately)
-REPLACE INTO `hematology` (`hema_test_id`, `hema_test_type`) VALUES
-	(2001, 'CBC'),
-	(2002, 'Hct'),
-	(2003, 'ESR'),
-	(2004, 'DCIP'),
-	(2005, 'OF'),
-	(2006, 'G-9-PD'),
-	(2007, 'Microfilaria'),
-	(2008, 'Malaria film (MP)'),
-	(2009, 'Reticulocyte count');
-
--- Dumping structure for table patient.immunology
-CREATE TABLE IF NOT EXISTS `immunology` (
-  `immu_test_id` int(11) NOT NULL AUTO_INCREMENT,
-  `immu_test_type` varchar(50) NOT NULL DEFAULT '',
-  PRIMARY KEY (`immu_test_id`)
+-- Dumping structure for table patient.lab_test
+CREATE TABLE IF NOT EXISTS `lab_test` (
+  `lab_test_id` int(11) NOT NULL AUTO_INCREMENT,
+  `category` varchar(50) NOT NULL DEFAULT '0',
+  `type` varchar(50) NOT NULL DEFAULT '',
+  PRIMARY KEY (`lab_test_id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=3011 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table patient.immunology: ~10 rows (approximately)
-REPLACE INTO `immunology` (`immu_test_id`, `immu_test_type`) VALUES
-	(3001, 'Scrub Typhus'),
-	(3002, 'Sputum C/S'),
-	(3003, 'Urine C/S'),
-	(3004, 'Pus C/S'),
-	(3005, 'CSF C/S'),
-	(3006, 'Stool C/S'),
-	(3007, 'Pleural C/S'),
-	(3008, 'Synovial C/S'),
-	(3009, 'Ascitic C/S'),
-	(3010, 'Hemo Automate');
+-- Dumping data for table patient.lab_test: ~31 rows (approximately)
+REPLACE INTO `lab_test` (`lab_test_id`, `category`, `type`) VALUES
+	(1001, 'Chemistry', 'FBS'),
+	(1002, 'Chemistry', 'BS'),
+	(1003, 'Chemistry', 'BUN'),
+	(1004, 'Chemistry', 'DTX'),
+	(1005, 'Chemistry', 'Creatinine + eGFR'),
+	(1006, 'Chemistry', 'Uric Acid'),
+	(1007, 'Chemistry', 'HbA1c'),
+	(1008, 'Chemistry', 'Lipid Profile'),
+	(1009, 'Chemistry', 'Cholesterol'),
+	(1010, 'Chemistry', 'Triglyceride'),
+	(1011, 'Chemistry', 'HDL'),
+	(1012, 'Chemistry', 'LDL'),
+	(2001, 'Hematology', 'CBC'),
+	(2002, 'Hematology', 'Hct'),
+	(2003, 'Hematology', 'ESR'),
+	(2004, 'Hematology', 'DCIP'),
+	(2005, 'Hematology', 'OF'),
+	(2006, 'Hematology', 'G-9-PD'),
+	(2007, 'Hematology', 'Microfilaria'),
+	(2008, 'Hematology', 'Malaria film (MP)'),
+	(2009, 'Hematology', 'Reticulocyte count'),
+	(3001, 'Immunology', 'Scrub Typhus'),
+	(3002, 'Immunology', 'Sputum C/S'),
+	(3003, 'Immunology', 'Urine C/S'),
+	(3004, 'Immunology', 'Pus C/S'),
+	(3005, 'Immunology', 'CSF C/S'),
+	(3006, 'Immunology', 'Stool C/S'),
+	(3007, 'Immunology', 'Pleural C/S'),
+	(3008, 'Immunology', 'Synovial C/S'),
+	(3009, 'Immunology', 'Ascitic C/S'),
+	(3010, 'Immunology', 'Hemo Automate');
 
 -- Dumping structure for table patient.lab_test_list
 CREATE TABLE IF NOT EXISTS `lab_test_list` (
   `order_id` int(11) NOT NULL AUTO_INCREMENT,
   `lab_test_id` int(11) NOT NULL,
-  KEY `FK_lab_test_list_order_request` (`order_id`),
-  KEY `FK_lab_test_list_immunology` (`lab_test_id`),
-  CONSTRAINT `FK_lab_test_list_chemistry` FOREIGN KEY (`lab_test_id`) REFERENCES `chemistry` (`chem_test_id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  CONSTRAINT `FK_lab_test_list_hematology` FOREIGN KEY (`lab_test_id`) REFERENCES `hematology` (`hema_test_id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  CONSTRAINT `FK_lab_test_list_immunology` FOREIGN KEY (`lab_test_id`) REFERENCES `immunology` (`immu_test_id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  CONSTRAINT `FK_lab_test_list_order_request` FOREIGN KEY (`order_id`) REFERENCES `order_request` (`order_id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `FK_lab_test_order_request` (`order_id`),
+  KEY `FK_lab_test_list_lab_test` (`lab_test_id`),
+  CONSTRAINT `FK_lab_test_list_lab_test` FOREIGN KEY (`lab_test_id`) REFERENCES `lab_test` (`lab_test_id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  CONSTRAINT `FK_lab_test_order_request` FOREIGN KEY (`order_id`) REFERENCES `order_request` (`order_id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Dumping data for table patient.lab_test_list: ~0 rows (approximately)
@@ -136,22 +115,21 @@ CREATE TABLE IF NOT EXISTS `lab_test_list` (
 CREATE TABLE IF NOT EXISTS `order_request` (
   `order_id` int(11) NOT NULL AUTO_INCREMENT,
   `hn` varchar(9) NOT NULL,
-  `order_datetime` timestamp NOT NULL DEFAULT current_timestamp(),
+  `order_datetime` datetime NOT NULL,
   `priority` varchar(50) NOT NULL,
   `status` varchar(20) NOT NULL,
   `lab_room` varchar(20) NOT NULL,
-  `orderer_id` int(10) NOT NULL,
+  `orderer_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`order_id`),
   KEY `hn` (`hn`),
   CONSTRAINT `order_request_ibfk_1` FOREIGN KEY (`hn`) REFERENCES `patient` (`hn`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table patient.order_request: ~4 rows (approximately)
+-- Dumping data for table patient.order_request: ~3 rows (approximately)
 REPLACE INTO `order_request` (`order_id`, `hn`, `order_datetime`, `priority`, `status`, `lab_room`, `orderer_id`) VALUES
 	(1, '002135845', '2026-02-19 16:00:00', '', 'ตรวจแล้ว', '', 0),
 	(2, '000055555', '2026-02-17 22:00:00', '', 'กำลังตรวจ', '', 0),
-	(3, '002354869', '2026-01-25 05:00:00', '', 'รอตรวจ', '', 0),
-	(6, '000055555', '2026-02-11 10:00:49', 'WHITE', '', 'OPD-01-LAB-รวม', 0);
+	(3, '002354869', '2026-01-25 05:00:00', '', 'รอตรวจ', '', 0);
 
 -- Dumping structure for table patient.patient
 CREATE TABLE IF NOT EXISTS `patient` (
@@ -287,12 +265,12 @@ REPLACE INTO `test_result` (`result_id`, `specimen_id`, `result_value`, `test_id
 	(6, 2, '49', 3, 'N', '2026-02-10 22:35:40'),
 	(7, 2, '12', 2, 'N', '2026-02-10 22:36:05'),
 	(8, 2, '34', 6, 'N', '2026-02-10 22:36:16'),
-	(9, 2, '75', 5, 'M', '2026-02-10 22:36:31'),
+	(9, 2, '75', 5, 'H', '2026-02-10 22:36:31'),
 	(10, 2, '8471', 1, 'N', '2026-02-10 22:36:47'),
-	(11, 3, '56', 3, 'M', '2026-02-10 22:37:05'),
+	(11, 3, '56', 3, 'H', '2026-02-10 22:37:05'),
 	(12, 3, '18', 2, 'H', '2026-02-10 22:37:21'),
 	(13, 3, '40', 6, 'N', '2026-02-10 22:37:29'),
-	(14, 3, '59', 5, 'M', '2026-02-10 22:37:37'),
+	(14, 3, '59', 5, 'N', '2026-02-10 22:37:37'),
 	(15, 3, '10283', 1, 'H', '2026-02-10 22:37:52');
 
 -- Dumping structure for table patient.user_account

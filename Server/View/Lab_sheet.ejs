@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/CSS/Lab_sheet.css">
+    <title>Lab Result</title>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>ผลการตรวจห้องปฏิบัติการทางการแพทย์</h2>
+
+    <div class="patient-box">
+        <p>ชื่อ: <%= patient.fullname %></p>
+        <p>HN: <%= patient.hn %></p>
+        <p>อายุ: <%= patient.age %></p>
+        <p>เพศ: <%= patient.gender %></p>
+        <p>วันที่ตรวจ: <%= patient.order_date %></p>
+        <p>แพทย์: <%= patient.doctor_name %></p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>รายการ</th>
+                <th>ค่ารายงาน</th>
+                <th>ค่าอ้างอิงปกติ</th>
+                <th>สถานะ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% results.forEach(r => { %>
+                <tr>
+                    <td><%= r.lab_test_name %></td>
+                    <td><%= r.result_value || '-' %></td>
+                    <td><%= r.reference_range %></td>
+                    <td>
+                        <%= r.confirm_status == 1 ? '✔ ยืนยันแล้ว' : 'รอยืนยัน' %>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+    <button onclick="window.print()">พิมพ์</button>
+
+</div>
+
+</body>
+</html>
