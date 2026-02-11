@@ -42,9 +42,6 @@ host=localhost
 user=root
 pass=
 dbname=patient
-
-// Session Secret
-
 ```
 ## 5. Add/Delete?Edit User
 ```
@@ -61,6 +58,7 @@ npm i
 ```
 etc.
 ```
+
 
 
 
