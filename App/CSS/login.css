@@ -130,3 +130,25 @@ body.login-page {
 div.login-error {
   display: none;
 }
+
+.password_block {
+  position: relative;
+}
+
+.password_block input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+#toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #6b7280;
+}
+
+#toggle-password:hover {
+  filter: brightness(0.3);
+}

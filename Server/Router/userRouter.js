@@ -7,6 +7,8 @@ const bodyParser = require('body-parser');
 const pool = require('../lib/lib')
 
 router.use(bodyParser.urlencoded({ extended: true }));
+router.use(express.json());
+
 
 router.get('/', (req, res) => {
   res.redirect('/login');
@@ -83,23 +85,24 @@ router.get('/report/:hn', (req, res) => {
         if (results.length > 0) {
             const labResults = {};
             results.forEach(row => {
-                if (row.test_id) {
-                    labResults[row.test_id] = {
-                        val: row.result_value,
-                        flag: row.abnormal_flag
-                    };
-                }
+                if (row.test_id) labResults[row.test_id] = { val: row.result_value, flag: row.abnormal_flag }; 
             });
             res.render('Report', { p: results[0], lab: labResults }); 
         } else {
-            res.send("ไม่พบข้อมูลคนไข้คนนี้จ้ะ");
+            res.send("ไม่พบข้อมูลคนไข้คนนี้");
         }
     });
 });
 
 router.post('/save-lab', (req, res) => {
+    console.log("BODY =", req.body);
 
     const { hn, results } = req.body;
+
+    if (!hn || !results) {
+        return res.status(400).json({ error: "ข้อมูลไม่ครบ" });
+    }
+
     const getGenderSql = "SELECT gender FROM patient WHERE hn = ?";
 
     pool.query(getGenderSql, [hn], (err, genderResult) => {
@@ -114,35 +117,52 @@ router.post('/save-lab', (req, res) => {
             const val = parseFloat(results[testId]);
             let flag = 'N';
 
-            if (testId == '1') { // WBC 5,000-10,000
-                if (val < 5000) flag = 'L'; else if (val > 10000) flag = 'H';
-            } else if (testId == '2') { // Hb 11-16
-                if (val < 11) flag = 'L'; else if (val > 16) flag = 'H';
-            }else if (testId == '3' || testId == '4') { 
-                if (gender === 'ชาย') {// Hct_M 40-54
-                    if (val < 40) flag = 'L'; else if (val > 54) flag = 'H';
-                } else {// Hct_F 36-48
-                    if (val < 36) flag = 'L'; else if (val > 48) flag = 'H';
+            if (testId == '1') {
+                if (val < 5000) flag = 'L';
+                else if (val > 10000) flag = 'H';
+            } else if (testId == '2') {
+                if (val < 11) flag = 'L';
+                else if (val > 16) flag = 'H';
+            } else if (testId == '3' || testId == '4') {
+                if (gender === 'ชาย') {
+                    if (val < 40) flag = 'L';
+                    else if (val > 54) flag = 'H';
+                } else {
+                    if (val < 36) flag = 'L';
+                    else if (val > 48) flag = 'H';
                 }
-            } else if (testId == '5') { // Neu 40-70
-                if (val < 40) flag = 'L'; else if (val > 70) flag = 'H';
-            } else if (testId == '6') { // Lym 20-45
-                if (val < 20) flag = 'L'; else if (val > 45) flag = 'H';
+            } else if (testId == '5') {
+                if (val < 40) flag = 'L';
+                else if (val > 70) flag = 'H';
+            } else if (testId == '6') {
+                if (val < 20) flag = 'L';
+                else if (val > 45) flag = 'H';
             }
 
             queries.push(new Promise((resolve, reject) => {
+
                 const updateSql = `
                     UPDATE test_result tr
                     JOIN specimen s ON tr.specimen_id = s.specimen_id
+                    JOIN order_request o ON s.order_id = o.order_id
                     SET tr.result_value = ?, tr.abnormal_flag = ?
-                    WHERE s.hn = ? AND tr.test_id = ?`;
-                pool.query(updateSql, [val, flag, hn, testId], (err) => err ? reject(err) : resolve());
+                    WHERE o.hn = ? AND tr.test_id = ?
+                `;
+
+                pool.query(updateSql, [val, flag, hn, testId],
+                    (err, result) => {
+                        if (err) reject(err);
+                        else resolve();
+                    });
             }));
         });
 
         Promise.all(queries)
             .then(() => res.json({ success: true }))
-            .catch(err => res.status(500).json({ error: err.message }));
+            .catch(err => {
+                console.log("SAVE ERROR:", err);
+                res.status(500).json({ error: err.message });
+            });
     });
 });
 
