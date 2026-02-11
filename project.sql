@@ -2,7 +2,7 @@
 -- Host:                         127.0.0.1
 -- Server version:               10.4.32-MariaDB - mariadb.org binary distribution
 -- Server OS:                    Win64
--- HeidiSQL Version:             12.14.0.7165
+-- HeidiSQL Version:             12.15.0.7171
 -- --------------------------------------------------------
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
@@ -136,20 +136,22 @@ CREATE TABLE IF NOT EXISTS `lab_test_list` (
 CREATE TABLE IF NOT EXISTS `order_request` (
   `order_id` int(11) NOT NULL AUTO_INCREMENT,
   `hn` varchar(9) NOT NULL,
-  `order_datetime` datetime NOT NULL,
+  `order_datetime` timestamp NOT NULL DEFAULT current_timestamp(),
   `priority` varchar(50) NOT NULL,
   `status` varchar(20) NOT NULL,
-  `room` varchar(20) NOT NULL,
+  `lab_room` varchar(20) NOT NULL,
+  `orderer_id` int(10) NOT NULL,
   PRIMARY KEY (`order_id`),
   KEY `hn` (`hn`),
   CONSTRAINT `order_request_ibfk_1` FOREIGN KEY (`hn`) REFERENCES `patient` (`hn`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table patient.order_request: ~3 rows (approximately)
-REPLACE INTO `order_request` (`order_id`, `hn`, `order_datetime`, `priority`, `status`, `room`) VALUES
-	(1, '002135845', '0000-00-00 00:00:00', '', 'ตรวจแล้ว', ''),
-	(2, '000055555', '0000-00-00 00:00:00', '', 'กำลังตรวจ', ''),
-	(3, '002354869', '0000-00-00 00:00:00', '', 'รอตรวจ', '');
+-- Dumping data for table patient.order_request: ~4 rows (approximately)
+REPLACE INTO `order_request` (`order_id`, `hn`, `order_datetime`, `priority`, `status`, `lab_room`, `orderer_id`) VALUES
+	(1, '002135845', '2026-02-19 16:00:00', '', 'ตรวจแล้ว', '', 0),
+	(2, '000055555', '2026-02-17 22:00:00', '', 'กำลังตรวจ', '', 0),
+	(3, '002354869', '2026-01-25 05:00:00', '', 'รอตรวจ', '', 0),
+	(6, '000055555', '2026-02-11 10:00:49', 'WHITE', '', 'OPD-01-LAB-รวม', 0);
 
 -- Dumping structure for table patient.patient
 CREATE TABLE IF NOT EXISTS `patient` (
