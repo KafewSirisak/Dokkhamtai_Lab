@@ -15,6 +15,13 @@ body {
   padding: 16px;
 }
 
+.border-danger {
+    border: 2px solid #ef4444 !important; /* สีแดงเข้มจ้ะ */
+    background-color: #fff1f2; /* พื้นหลังชมพูอ่อนให้สังเกตง่าย */
+}
+.text-high { color: #ef4444; font-weight: bold; }
+.text-low { color: #3b82f6; font-weight: bold; }
+
 /* Header */
 /* .header {
   background: linear-gradient(90deg, #3b82f6, #0ea5e9);

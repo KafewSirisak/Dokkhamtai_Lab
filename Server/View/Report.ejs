@@ -42,46 +42,35 @@
           </tr>
         </thead>
         <tbody>
+          <% 
+            const renderLabRow = (label, testId, unit, ref) => {
+              const data = lab[testId] || { val: '', flag: 'N' };
+              const isAbnormal = data.flag !== 'N'; 
+          %>
           <tr>
-            <td>WBC</td>
-            <td><input type="number" class="result-input" /></td>
-            <td>cumm</td>
-            <td>5,000 - 10,000</td>
-            <td><input type="checkbox" class="confirm-checkbox" /></td>
-            <td><span>Unlock</span></td>
+            <td><%= label %></td>
+            <td>
+              <input type="number" 
+                    class="result-input <%= isAbnormal ? 'border-danger' : '' %>" 
+                    data-testid="<%= testId %>" 
+                    value="<%= data.val %>" />
+            </td>
+            <td><%= unit %></td>
+            <td><%= ref %></td>
+            <td><input type="checkbox" class="confirm-checkbox" <%= data.val ? 'checked' : '' %> /></td>
+            <td>
+              <span class="<%= data.flag === 'H' ? 'text-danger' : (data.flag === 'L' ? 'text-primary' : '') %>">
+                <%= data.flag === 'N' ? 'Normal' : data.flag %>
+              </span>
+            </td>
           </tr>
-          <tr>
-            <td>Hemoglobin</td>
-            <td><input type="number" class="result-input" /></td>
-            <td>g/dl</td>
-            <td>11 - 16</td>
-            <td><input type="checkbox" class="confirm-checkbox" /></td>
-            <td><span>Unlock</span></td>
-          </tr>
-          <tr>
-            <td>Hct</td>
-            <td><input type="number" class="result-input" /></td>
-            <td>%</td>
-            <td>ชาย 40-54 , หญิง 36-48</td>
-            <td><input type="checkbox" class="confirm-checkbox" /></td>
-            <td><span>Unlock</span></td>
-          </tr>
-          <tr>
-            <td>Neutrophil</td>
-            <td><input type="number" class="result-input" /></td>
-            <td>%</td>
-            <td>40 - 70</td>
-            <td><input type="checkbox" class="confirm-checkbox" /></td>
-            <td><span>Unlock</span></td>
-          </tr>
-          <tr>
-            <td>Lymphocyte</td>
-            <td><input type="number" class="result-input" /></td>
-            <td>%</td>
-            <td>20 - 45</td>
-            <td><input type="checkbox" class="confirm-checkbox" /></td>
-            <td><span>Unlock</span></td>
-          </tr>
+          <% } %>
+
+          <% renderLabRow('WBC', 1, 'cumm', '5,000 - 10,000') %>
+          <% renderLabRow('Hemoglobin', 2, 'g/dl', '11 - 16') %>
+          <% renderLabRow('Hct', 3, '%', 'ชาย 40-54 , หญิง 36-48') %>
+          <% renderLabRow('Neutrophil', 5, '%', '40 - 70') %>
+          <% renderLabRow('Lymphocyte', 6, '%', '20 - 45') %>
         </tbody>
       </table>
     </section>
