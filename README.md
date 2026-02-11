@@ -51,18 +51,6 @@ npm run dev
 ```
 2.เข้าใช้งานผ่าน Browser ที่ URL: http://localhost:3000
 
-\#install
-
-1. install package
-```
-npm i
-```
-
-2. etc.
-```
-etc.
-```
-
 
 
 
