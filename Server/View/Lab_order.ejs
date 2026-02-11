@@ -9,7 +9,7 @@
 </head>
 <body>
 
-
+  <form action="/order" method="POST">
     <div class="lab-order-content">
 
       <div class="modal-body">
@@ -20,34 +20,37 @@
                 <span id="current-time">กำลังโหลดเวลา...</span>
             </div>
           </div>
+          <input type="hidden" name="order_datetime" id="order_datetime">
         </div>
         <div class="form-row">
           <div class="form-group">
             <label>หมายเลข HN</label>
-            <input type="text" name="hn" class="form-control" value="00005555">
+            <input type="text" name="hn" class="form-control" value="<%= hn %>">
           </div>
           <div class="form-group">
             <label>เลือกห้อง Lab</label>
               <select name="lab_room" class="form-control">
                   <option value="">-- เลือกห้อง Lab --</option>
-                  <option value="Chemistry">Chemistry Lab</option>
-                  <option value="Hematology">Hematology Lab</option>
+                  <option value="OPD-01-LAB-รวม">OPD-01-LAB-รวม</option>
+                  <option value="OPD-02-LAB-รวม">OPD-02-LAB-รวม</option>
               </select>
           </div>
           <div class="form-group">
             <label>แพทย์ผู้สั่ง</label>
-              <select name="doctor_id" class="form-control" required>
+              <select name="orderer_id" class="form-control" required>
                   <option value="">-- เลือกแพทย์ --</option>
-                  <% doctors.forEach(doc => { %>
+                  <% if (typeof doctors !== 'undefined') { %>
+                    <% doctors.forEach(doc => { %>
                       <option value="<%= doc.staff_id %>">
-                          <%= doc.staff_name %> <%= doc.staff_lastname %>
+                        <%= doc.staff_name %> <%= doc.staff_lastname %>
                       </option>
-                  <% }) %>
+                    <% }) %>
+                  <% } %>
               </select>
           </div>
           <div class="form-group">
             <label>ความเร่งด่วน</label>
-              <select name="triage_level" class="form-control" required>
+              <select name="priority" class="form-control" required>
                   <option value="">-- เลือกระดับความเร่งด่วน --</option>
                   <option value="RED">🔴 Emergency (วิกฤต)</option>
                   <option value="PINK">💗 Very Urgent (ฉุกเฉินหนัก)</option>
@@ -57,74 +60,119 @@
               </select>
           </div>
         </div>
+          <div class="section-grid">
+            <div class="section">
+              <!-- <h3>Chemistry</h3>
+              <div class="checkbox-list">
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="1001"> FBS</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="1002"> BS</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="1003"> BUN</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="1004"> DTX</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="1005"> Creatinine + eGFR</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="1006"> Uric Acid</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="1007"> HbA1C</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="1008"> Lipid Profile</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="1009"> Cholesterol</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="1010"> Triglyceride</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="1011"> HDL</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="1012"> LDL</label> -->
+              <h3>Chemistry</h3>
+              <div class="checkbox-list">
+                <% if (chemistry && chemistry.length) { %>
+                  <% chemistry.forEach(test => { %>
+                    <label>
+                      <input
+                        type="checkbox"
+                        name="lab_test_ids[]"
+                        value="<%= test.id %>"
+                      >
+                      <%= test.name %>
+                    </label>
+                  <% }) %>
+                <% } else { %>
+                  <p>ไม่มีรายการ Chemistry</p>
+                <% } %>
+              </div>
+            </div>
 
-        <div class="section-grid">
-          <div class="section">
-            <h3>Chemistry</h3>
-            <div class="checkbox-list">
-              <label><input type="checkbox" class="lab-checkbox"> FBS</label>
-              <label><input type="checkbox" class="lab-checkbox"> BS</label>
-              <label><input type="checkbox" class="lab-checkbox"> BUN</label>
-              <label><input type="checkbox" class="lab-checkbox"> DTX</label>
-              <label><input type="checkbox" class="lab-checkbox"> Creatinine + eGFR</label>
-              <label><input type="checkbox" class="lab-checkbox"> Uric Acid</label>
-              <label><input type="checkbox" class="lab-checkbox"> HbA1C</label>
-              <label><input type="checkbox" class="lab-checkbox"> Lipid Profile</label>
-              <label><input type="checkbox" class="lab-checkbox"> Cholesterol</label>
-              <label><input type="checkbox" class="lab-checkbox"> Triglyceride</label>
-              <label><input type="checkbox" class="lab-checkbox"> HDL</label>
-              <label><input type="checkbox" class="lab-checkbox"> LDL</label>
+            <div class="section">
+              <!-- <h3>Hematology</h3>
+              <div class="checkbox-list">
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="2001"> CBC</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="2002"> Hct</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="2003"> ESR</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="2004"> DCIP</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="2005"> OF</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="2006"> G-6-PD</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="2007"> Microfilaria</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="2008"> Malaria film (MP)</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="2009"> Reticulocyte count</label> -->
+              <h3>Hematology</h3>
+              <div class="checkbox-list">
+                <% if (hematology && hematology.length) { %>
+                  <% hematology.forEach(test => { %>
+                    <label>
+                      <input
+                        type="checkbox"
+                        name="lab_test_ids[]"
+                        value="<%= test.id %>"
+                      >
+                      <%= test.name %>
+                    </label>
+                  <% }) %>
+                <% } else { %>
+                  <p>ไม่มีรายการ Hematology</p>
+                <% } %>
+              </div>
+            </div>
+
+            <div class="section">
+              <!-- <h3>Immunology</h3>
+              <div class="checkbox-list">
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="3001"> Scrub Typhus</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="3002"> Sputum C/S</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="3003">> Urine C/S</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="3004"> Pus C/S</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="3005"> CSF C/S</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="3006"> Stool C/S</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="3007"> Pleural C/S</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="3008"> Synovial C/S</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="3009"> Ascitic C/S</label>
+                <label><input type="checkbox" class="lab-checkbox" name="lab_test_ids[]" value="3010"> Hemo Automate</label> -->
+              <h3>Immunology</h3>
+              <div class="checkbox-list">
+                <% if (immunology && immunology.length) { %>
+                  <% immunology.forEach(test => { %>
+                    <label>
+                      <input
+                        type="checkbox"
+                        name="lab_test_ids[]"
+                        value="<%= test.id %>"
+                      >
+                      <%= test.name %>
+                    </label>
+                  <% }) %>
+                <% } else { %>
+                  <p>ไม่มีรายการ Immunology</p>
+                <% } %>
+              </div>
             </div>
           </div>
-
-          <div class="section">
-            <h3>Hematology</h3>
-            <div class="checkbox-list">
-              <label><input type="checkbox" class="lab-checkbox"> CBC</label>
-              <label><input type="checkbox" class="lab-checkbox"> Hct</label>
-              <label><input type="checkbox" class="lab-checkbox"> ESR</label>
-              <label><input type="checkbox" class="lab-checkbox"> DCIP</label>
-              <label><input type="checkbox" class="lab-checkbox"> OF</label>
-              <label><input type="checkbox" class="lab-checkbox"> G-6-PD</label>
-              <label><input type="checkbox" class="lab-checkbox"> Microfilaria</label>
-              <label><input type="checkbox" class="lab-checkbox"> Malaria film (MP)</label>
-              <label><input type="checkbox" class="lab-checkbox"> Reticulocyte count</label>
-            </div>
+            
+      
+        <div class="modal-footer">
+          <div class="footer-left">
+              <button type="button" id="selectAll">เลือกทั้งหมด</button>
+              <button type="button" id="clearAll">ยกเลิกทั้งหมด</button>
           </div>
-
-          <div class="section">
-            <h3>Immunology</h3>
-            <div class="checkbox-list">
-              <label><input type="checkbox" class="lab-checkbox"> Scrub Typhus</label>
-              <label><input type="checkbox" class="lab-checkbox"> Sputum C/S</label>
-              <label><input type="checkbox" class="lab-checkbox">> Urine C/S</label>
-              <label><input type="checkbox" class="lab-checkbox"> Pus C/S</label>
-              <label><input type="checkbox" class="lab-checkbox"> CSF C/S</label>
-              <label><input type="checkbox" class="lab-checkbox"> Stool C/S</label>
-              <label><input type="checkbox" class="lab-checkbox"> Pleural C/S</label>
-              <label><input type="checkbox" class="lab-checkbox"> Synovial C/S</label>
-              <label><input type="checkbox" class="lab-checkbox"> Ascitic C/S</label>
-              <label><input type="checkbox" class="lab-checkbox"> Hemo Automate</label>
-            </div>
+          <div class="print-group">
+              <!-- <label><input type="radio" name="printType" checked> พิมพ์ใบสั่ง</label>
+              <label><input type="radio" name="printType"> พิมพ์ใบสั่ง Lab 2</label> -->
+              <button type="submit" class="btn-primary">พิมพ์</button>
           </div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <div class="footer-left">
-            <button type="button" id="selectAll">เลือกทั้งหมด</button>
-            <button type="button" id="clearAll">ยกเลิกทั้งหมด</button>
-        </div>
-
-        <div class="print-group">
-            <!-- <label><input type="radio" name="printType" checked> พิมพ์ใบสั่ง</label>
-            <label><input type="radio" name="printType"> พิมพ์ใบสั่ง Lab 2</label> -->
-            <button class="btn-primary">พิมพ์</button>
         </div>
       </div>
     </div>
-  </div>
-
-  <script src="/JS/script.js"></script>
+  </form>
 </body>
 </html>
