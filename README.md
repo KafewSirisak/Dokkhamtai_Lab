@@ -23,11 +23,11 @@ git clone https://github.com/KafewSirisak/Project.git
 cd Server
 npm install
 ```
-# 3.การตั้งค่าฐานข้อมูล
+## 3.การตั้งค่าฐานข้อมูล
 ```
 3.1 
 ```
-# 4. ตั้งค่า Environment Variables
+## 4. ตั้งค่า Environment Variables
 4.1 สร้างไฟล์ .env
 ```
 ในโฟลเดอร์ Server สร้างไฟล์ชื่อ .env
@@ -46,7 +46,7 @@ dbname=patient
 // Session Secret
 
 ```
-# 5. Add/Delete?Edit User
+## 5. Add/Delete?Edit User
 ```
 
 ```
@@ -61,6 +61,7 @@ npm i
 ```
 etc.
 ```
+
 
 
 
