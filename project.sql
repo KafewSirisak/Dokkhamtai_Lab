@@ -19,19 +19,6 @@
 CREATE DATABASE IF NOT EXISTS `patient` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */;
 USE `patient`;
 
--- Dumping structure for table patient.access_log
-CREATE TABLE IF NOT EXISTS `access_log` (
-  `log_id` int(11) NOT NULL AUTO_INCREMENT,
-  `user_id` int(11) DEFAULT NULL,
-  `action` varchar(100) DEFAULT NULL,
-  `action_time` datetime DEFAULT current_timestamp(),
-  PRIMARY KEY (`log_id`),
-  KEY `user_id` (`user_id`),
-  CONSTRAINT `access_log_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user_account` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- Dumping data for table patient.access_log: ~0 rows (approximately)
-
 -- Dumping structure for table patient.health
 CREATE TABLE IF NOT EXISTS `health` (
   `hn` varchar(9) NOT NULL,
@@ -65,7 +52,7 @@ CREATE TABLE IF NOT EXISTS `lab_test` (
   PRIMARY KEY (`lab_test_id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=3011 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table patient.lab_test: ~31 rows (approximately)
+-- Dumping data for table patient.lab_test: ~29 rows (approximately)
 REPLACE INTO `lab_test` (`lab_test_id`, `category`, `type`) VALUES
 	(1001, 'Chemistry', 'FBS'),
 	(1002, 'Chemistry', 'BS'),
@@ -107,9 +94,29 @@ CREATE TABLE IF NOT EXISTS `lab_test_list` (
   KEY `FK_lab_test_list_lab_test` (`lab_test_id`),
   CONSTRAINT `FK_lab_test_list_lab_test` FOREIGN KEY (`lab_test_id`) REFERENCES `lab_test` (`lab_test_id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
   CONSTRAINT `FK_lab_test_order_request` FOREIGN KEY (`order_id`) REFERENCES `order_request` (`order_id`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table patient.lab_test_list: ~0 rows (approximately)
+-- Dumping data for table patient.lab_test_list: ~19 rows (approximately)
+REPLACE INTO `lab_test_list` (`order_id`, `lab_test_id`) VALUES
+	(9, 1009),
+	(9, 1001),
+	(9, 1007),
+	(9, 1008),
+	(9, 1010),
+	(9, 1006),
+	(9, 2006),
+	(9, 2008),
+	(9, 2007),
+	(9, 3010),
+	(9, 3003),
+	(10, 1005),
+	(10, 1007),
+	(10, 1008),
+	(10, 2003),
+	(10, 2002),
+	(10, 3005),
+	(10, 3004),
+	(10, 3008);
 
 -- Dumping structure for table patient.order_request
 CREATE TABLE IF NOT EXISTS `order_request` (
@@ -117,19 +124,23 @@ CREATE TABLE IF NOT EXISTS `order_request` (
   `hn` varchar(9) NOT NULL,
   `order_datetime` datetime NOT NULL,
   `priority` varchar(50) NOT NULL,
-  `status` varchar(20) NOT NULL,
+  `status` varchar(50) DEFAULT 'รอตรวจ',
   `lab_room` varchar(20) NOT NULL,
   `orderer_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`order_id`),
   KEY `hn` (`hn`),
   CONSTRAINT `order_request_ibfk_1` FOREIGN KEY (`hn`) REFERENCES `patient` (`hn`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table patient.order_request: ~3 rows (approximately)
+-- Dumping data for table patient.order_request: ~5 rows (approximately)
 REPLACE INTO `order_request` (`order_id`, `hn`, `order_datetime`, `priority`, `status`, `lab_room`, `orderer_id`) VALUES
 	(1, '002135845', '2026-02-19 16:00:00', '', 'ตรวจแล้ว', '', 0),
 	(2, '000055555', '2026-02-17 22:00:00', '', 'กำลังตรวจ', '', 0),
-	(3, '002354869', '2026-01-25 05:00:00', '', 'รอตรวจ', '', 0);
+	(3, '002354869', '2026-01-25 05:00:00', '', 'รอตรวจ', '', 0),
+	(13, '000055555', '0000-00-00 00:00:00', 'YELLOW', 'รอตรวจ', 'OPD-02-LAB-รวม', 0),
+	(14, '000055555', '0000-00-00 00:00:00', 'RED', 'รอตรวจ', 'OPD-01-LAB-รวม', 0),
+	(15, '000055555', '0000-00-00 00:00:00', 'RED', 'รอตรวจ', 'OPD-02-LAB-รวม', 0),
+	(16, '000055555', '0000-00-00 00:00:00', 'RED', 'รอตรวจ', 'OPD-02-LAB-รวม', 0);
 
 -- Dumping structure for table patient.patient
 CREATE TABLE IF NOT EXISTS `patient` (
@@ -169,9 +180,13 @@ CREATE TABLE IF NOT EXISTS `report` (
   KEY `approver_id` (`approver_id`),
   CONSTRAINT `report_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `order_request` (`order_id`),
   CONSTRAINT `report_ibfk_2` FOREIGN KEY (`approver_id`) REFERENCES `staff` (`staff_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table patient.report: ~0 rows (approximately)
+-- Dumping data for table patient.report: ~3 rows (approximately)
+REPLACE INTO `report` (`report_id`, `order_id`, `approver_id`, `report_time`, `report_status`) VALUES
+	(1, 1, 'S002', '2026-02-11 22:53:45', 'รายงานแล้ว'),
+	(2, 10, 'S001', '2026-02-11 22:54:24', 'ยังไม่ได้รายงาน'),
+	(3, 3, 'S003', '2026-02-11 22:54:46', 'รายงานแล้ว');
 
 -- Dumping structure for table patient.specimen
 CREATE TABLE IF NOT EXISTS `specimen` (
@@ -208,19 +223,6 @@ REPLACE INTO `staff` (`staff_id`, `title`, `staff_name`, `staff_lastname`, `depa
 	('S001', 'ทนพ.', 'นิธินัย', 'เหินเวหา', 'Laboratory', '0898765432', 'nithinai@gmail.com'),
 	('S002', 'ทนพญ.', 'รรรรรร', 'ประจงจิต', 'Laboratory', '0933373535', 'rrrrrr@gmail.com'),
 	('S003', 'ทนพ.', 'สมศักดิ์', 'หวังกระแทกคาง', 'Laboratory', '0969696969', 'smashahhh@gmail.com');
-
--- Dumping structure for table patient.statistics
-CREATE TABLE IF NOT EXISTS `statistics` (
-  `stat_id` int(11) NOT NULL AUTO_INCREMENT,
-  `order_id` int(11) DEFAULT NULL,
-  `generated_time` datetime DEFAULT current_timestamp(),
-  `summary_data` text DEFAULT NULL,
-  PRIMARY KEY (`stat_id`),
-  KEY `order_id` (`order_id`),
-  CONSTRAINT `statistics_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `order_request` (`order_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- Dumping data for table patient.statistics: ~0 rows (approximately)
 
 -- Dumping structure for table patient.test_master
 CREATE TABLE IF NOT EXISTS `test_master` (
