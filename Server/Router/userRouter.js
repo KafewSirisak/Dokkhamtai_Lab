@@ -88,6 +88,11 @@ router.post('/order', (req, res) => {
     pool.query(sql, [values], err => {
       if (err) throw err;
       res.redirect('/success');
+    })
+  })
+});
+
+
 router.get('/report/:hn', (req, res) => {
     const hn = req.params.hn;
     
@@ -128,7 +133,6 @@ router.get('/report/:hn', (req, res) => {
         }
     });
   });
-});
 
 router.get('/order', (req, res) => {
 
