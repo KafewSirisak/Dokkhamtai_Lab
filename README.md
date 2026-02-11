@@ -17,11 +17,15 @@
 ```
 git clone https://github.com/KafewSirisak/Project.git
 ```
-2.ติดตั้ง Dependencies\
+2.ติดตั้ง Dependencies\\
 เปิด Terminal / Command Prompt แล้วรันคำสั่ง:
 ```
 cd Server
 npm install
+```
+Dependencies ที่จะติดตั้ง:
+```
+
 ```
 
 \#install
@@ -35,6 +39,7 @@ npm i
 ```
 etc.
 ```
+
 
 
 
