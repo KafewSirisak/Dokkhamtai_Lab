@@ -43,7 +43,7 @@ user=root
 pass=
 dbname=patient
 ```
-## 5. Add/Delete?Edit User
+## 5. Add/Delete/Edit User
 ```
 
 ```
@@ -58,6 +58,7 @@ npm i
 ```
 etc.
 ```
+
 
 
 
