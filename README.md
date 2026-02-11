@@ -13,21 +13,43 @@
 | 67024953 | นายสิรวิชญ์ ดวงแก้ว | Frontend |
 | 67026326 | นางสาวสโรชา ช้างทอง | Frontend |
 
-1.Clone Project
+## 1.การ Clone Project
 ```
 git clone https://github.com/KafewSirisak/Project.git
 ```
-2.ติดตั้ง Dependencies\
-\เปิด Terminal / Command Prompt แล้วรันคำสั่ง:
+## 2.ติดตั้ง Dependencies
+เปิด Terminal / Command Prompt แล้วรันคำสั่ง:
 ```
 cd Server
 npm install
 ```
-Dependencies ที่จะติดตั้ง:
+# 3.การตั้งค่าฐานข้อมูล
+```
+3.1 
+```
+# 4. ตั้งค่า Environment Variables
+4.1 สร้างไฟล์ .env
+```
+ในโฟลเดอร์ Server สร้างไฟล์ชื่อ .env
+```
+4.2 กรอกข้อมูล Configuration
+```
+// Server Configuration
+PORT = 3000
+
+// Database Configuration
+host=localhost
+user=root
+pass=
+dbname=patient
+
+// Session Secret
+
+```
+# 5. Add/Delete?Edit User
 ```
 
 ```
-
 \#install
 
 1. install package
@@ -39,6 +61,7 @@ npm i
 ```
 etc.
 ```
+
 
 
 
