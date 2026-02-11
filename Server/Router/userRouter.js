@@ -193,6 +193,48 @@ router.get('/order', (req, res) => {
   });
 });
 
+router.get('/lab-sheet/:orderId', async (req, res) => {
+
+    const orderId = req.params.orderId;
+
+    try {
+
+        // 1️⃣ ดึงข้อมูลผู้ป่วย
+        const [patient] = await db.query(`
+            SELECT p.fullname, p.hn, p.age, p.gender,
+                   o.order_date, d.doctor_name
+            FROM order_request o
+            JOIN patient p ON o.patient_id = p.patient_id
+            JOIN doctor d ON o.doctor_id = d.doctor_id
+            WHERE o.order_id = ?
+        `, [orderId]);
+
+        // 2️⃣ ดึงผลตรวจ
+        const [results] = await db.query(`
+            SELECT lt.lab_test_name,
+                   r.result_value,
+                   lt.reference_range,
+                   r.confirm_status
+            FROM lab_test_list ltl
+            JOIN lab_test lt ON ltl.lab_test_id = lt.lab_test_id
+            LEFT JOIN result r 
+                ON r.lab_test_list_id = ltl.lab_test_list_id
+            WHERE ltl.order_id = ?
+        `, [orderId]);
+
+        res.render('Lab_sheet', {
+            patient: patient[0],
+            results: results
+        });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Server Error');
+    }
+});
+
+module.exports = router;
+
 router.post('/save-lab', (req, res) => {
     console.log("BODY =", req.body);
 
