@@ -44,9 +44,13 @@ pass=
 dbname=patient
 ```
 ## 5. Add/Delete/Edit User
+### การรันระบบ (Launch Website)
+1.ในโฟลเดอร์ Server รันคำสั่ง:
 ```
+npm run dev
+```
+2.เข้าใช้งานผ่าน Browser ที่ URL: http://localhost:3000
 
-```
 \#install
 
 1. install package
@@ -58,6 +62,7 @@ npm i
 ```
 etc.
 ```
+
 
 
 
