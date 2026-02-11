@@ -13,12 +13,12 @@
 | 67024953 | นายสิรวิชญ์ ดวงแก้ว | Frontend |
 | 67026326 | นางสาวสโรชา ช้างทอง | Frontend |
 
-1.Clone Project
+<span style="font-size: 50px;">1.Clone Project</span>
 ```
 git clone https://github.com/KafewSirisak/Project.git
 ```
 2.ติดตั้ง Dependencies\
-\เปิด Terminal / Command Prompt แล้วรันคำสั่ง:
+เปิด Terminal / Command Prompt แล้วรันคำสั่ง:
 ```
 cd Server
 npm install
@@ -39,6 +39,7 @@ npm i
 ```
 etc.
 ```
+
 
 
 
