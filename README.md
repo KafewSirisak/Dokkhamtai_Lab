@@ -23,7 +23,7 @@ git clone https://github.com/KafewSirisak/Project.git
 cd Server
 npm install
 ```
-## 3.ฐานข้อมูล
+## 3.ฐานข้อมูล (Database Schema)
 
 ![Image](Database%20Schema.png)
 
@@ -52,6 +52,7 @@ npm run dev
 2.เข้าใช้งานผ่าน Browser ที่ URL: http://localhost:3000
 ## 6.คู่มือการใช้งานเว็ปไซต์
 [Guidebook PDF](คู่มือ.pdf)
+
 
 
 
