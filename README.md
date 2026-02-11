@@ -24,9 +24,9 @@ cd Server
 npm install
 ```
 ## 3.ฐานข้อมูล
-```
 
-```
+![Image](Database%20Schema.png)
+
 ## 4. ตั้งค่า Environment Variables
 4.1 สร้างไฟล์ .env
 ```
@@ -50,6 +50,7 @@ dbname=patient
 npm run dev
 ```
 2.เข้าใช้งานผ่าน Browser ที่ URL: http://localhost:3000
+
 
 
 
