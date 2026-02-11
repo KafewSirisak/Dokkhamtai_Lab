@@ -5,11 +5,24 @@
 # สมาชิกกลุ่ม
 
 
-| รหัสนิสิต | Header 2 | Header 3 |
+| รหัสนิสิต | ชื่อ - นามสกุล | หน้าที่ |
 |---|---|---|
-| Row 1, Col 1 | Row 1, Col 2 | Row 1, Col 3 |
-| Row 2, Col 1 | Row 2, Col 2 | Row 2, Col 3 |
+| 67022221 | นายศิริศักดิ์ งามเอกอุดมพงศ์ | Backend |
+| 67022311 | นายสิปปกรณ์ วรรณารักษ์ | Backend |
+| 67024919 | นายสาวปัฐมาภรณ์ กองแปง | Frontend |
+| 67024953 | นายสิรวิชญ์ ดวงแก้ว | Frontend |
+| 67026326 | นางสาวสโรชา ช้างทอง | Frontend |
 
+1.Clone Project
+```
+git clone https://github.com/KafewSirisak/Project.git
+```
+2.ติดตั้ง Dependencies
+เปิด Terminal / Command Prompt แล้วรันคำสั่ง:
+```
+cd Server
+npm install
+```
 
 \#install
 
@@ -22,6 +35,7 @@ npm i
 ```
 etc.
 ```
+
 
 
 
